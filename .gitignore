@@ -30,3 +30,7 @@ data.*/
 *.mp3
 *.wav
 *.flac
+
+# Local-only archives and art working copies
+handover/
+extras/

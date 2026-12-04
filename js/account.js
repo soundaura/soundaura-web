@@ -63,7 +63,7 @@ ui.addEventListener('change',e=>{if(e.target?.id==='saAnalyticsOptIn'){
  localStorage.setItem(consentKey,e.target.checked?'yes':'no');
  if(user){schedule();status(e.target.checked?'Detailed listening counts will be included in the next sync.':'Detailed listening counts will not be sent in the next sync.');}
 }});
-function open(){render();ui.hidden=false}
+function open(){if(!user)return;render();ui.hidden=false}
 async function getConflict(){try{const r=await request('state');conflict={state:normalizedMap(r.state),revision:Number(r.revision)||0};paused=true;clearTimeout(timer);open();status('Choose how to reconcile these versions.',true)}catch(e){paused=true;status('Could not read latest cloud copy: '+e.message,true)}}
 async function restoreCloud(){if(!user)return;try{const result=await request('state');if(!result.state){status('No cloud copy has been saved yet.');return}
   if((dirty||sessionStorage.getItem(pendingKey)==='1')&&!confirm('Your browser has unsynced changes. Download a local backup before replacing them. Continue?'))return;

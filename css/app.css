@@ -97,7 +97,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offse
 .brand-lockup{height:34px;width:145px;object-fit:contain;object-position:left center;display:block}
 .brand{min-width:0;gap:4px}
 .brand:has(.brand-lockup) .logo-icon{display:none}
-.hero{background-image:linear-gradient(90deg,rgba(3,16,29,.96) 0%,rgba(5,24,39,.82) 51%,rgba(4,22,36,.22) 100%),url('../assets/brand/late-night-hero.webp');background-position:center;background-size:cover}
+.hero{background-image:linear-gradient(90deg,rgba(3,16,29,.96) 0%,rgba(5,24,39,.82) 51%,rgba(4,22,36,.22) 100%),url('../assets/brand/late-night-hero.webp?v=170');background-position:center;background-size:cover}
 .hero .hero-moon,.hero .hero-dots{display:none}
 .top-search{min-width:0}
 .top-actions,.top-nav{min-width:0}
@@ -105,7 +105,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offse
 .aura-pick-main span{max-width:100%}
 .modal{max-width:min(95vw,720px)}
 .modal-footer{gap:7px;flex-wrap:wrap}
-body[data-theme="light"] .hero{background-image:linear-gradient(90deg,rgba(7,29,46,.93),rgba(7,29,46,.55),rgba(7,29,46,.06)),url('../assets/brand/late-night-hero.webp')}
+body[data-theme="light"] .hero{background-image:linear-gradient(90deg,rgba(7,29,46,.93),rgba(7,29,46,.55),rgba(7,29,46,.06)),url('../assets/brand/late-night-hero.webp?v=170')}
 @media(max-width:1330px){.player-tools{gap:3px}.player-tools .tool-pill{padding-inline:6px}.player-transport .icon-btn{flex-basis:30px;min-width:30px}}
 @media(max-width:1050px){.brand-lockup{width:120px;height:28px}.player-tools .lyrics-tool,.player-tools .visual-tool{display:none}}
 @media(max-width:750px){
@@ -725,17 +725,17 @@ html{scroll-behavior:smooth}
 .sa-brand-icon{width:38px;height:38px;display:block;flex:0 0 auto}
 .sa-brand-logo{height:33px;width:auto;display:block;filter:drop-shadow(0 0 18px rgba(87,220,255,.22));}
 .sa-mobile-account-label{display:inline!important}
-.hero{background-image:linear-gradient(90deg,rgba(3,16,29,.92) 0%,rgba(5,24,39,.76) 46%,rgba(4,22,36,.14) 100%),url('../assets/brand/night-hero.webp');background-position:center;background-size:cover}
-.hero.daypart-morning{background-image:linear-gradient(90deg,rgba(14,23,37,.86) 0%,rgba(19,41,58,.66) 42%,rgba(12,22,34,.16) 100%),url('../assets/brand/morning-hero.webp')}
-.hero.daypart-afternoon{background-image:linear-gradient(90deg,rgba(10,22,36,.86) 0%,rgba(16,34,49,.62) 42%,rgba(10,20,33,.14) 100%),url('../assets/brand/afternoon-hero.webp')}
-.hero.daypart-evening{background-image:linear-gradient(90deg,rgba(10,20,31,.90) 0%,rgba(16,31,45,.66) 42%,rgba(9,17,28,.16) 100%),url('../assets/brand/evening-hero.webp')}
-.hero.daypart-night{background-image:linear-gradient(90deg,rgba(3,16,29,.92) 0%,rgba(5,24,39,.76) 46%,rgba(4,22,36,.14) 100%),url('../assets/brand/night-hero.webp')}
+.hero{background-image:linear-gradient(90deg,rgba(3,16,29,.92) 0%,rgba(5,24,39,.76) 46%,rgba(4,22,36,.14) 100%),url('../assets/brand/night-hero.webp?v=170');background-position:center;background-size:cover}
+.hero.daypart-morning{background-image:linear-gradient(90deg,rgba(14,23,37,.86) 0%,rgba(19,41,58,.66) 42%,rgba(12,22,34,.16) 100%),url('../assets/brand/morning-hero.webp?v=170')}
+.hero.daypart-afternoon{background-image:linear-gradient(90deg,rgba(10,22,36,.86) 0%,rgba(16,34,49,.62) 42%,rgba(10,20,33,.14) 100%),url('../assets/brand/afternoon-hero.webp?v=170')}
+.hero.daypart-evening{background-image:linear-gradient(90deg,rgba(10,20,31,.90) 0%,rgba(16,31,45,.66) 42%,rgba(9,17,28,.16) 100%),url('../assets/brand/evening-hero.webp?v=170')}
+.hero.daypart-night{background-image:linear-gradient(90deg,rgba(3,16,29,.92) 0%,rgba(5,24,39,.76) 46%,rgba(4,22,36,.14) 100%),url('../assets/brand/night-hero.webp?v=170')}
 .hero-content{max-width:420px}
-.mini-feature.sun-card{background-image:url('../assets/brand/aaj-ki-dhun-banner.webp')}
-.mini-feature.aura-card{background-image:url('../assets/brand/aura-recommendation-banner.webp')}
+.mini-feature.sun-card{background-image:url('../assets/brand/aaj-ki-dhun-banner.webp?v=170')}
+.mini-feature.aura-card{background-image:url('../assets/brand/aura-recommendation-banner.webp?v=170')}
 .mini-feature:before{background:linear-gradient(90deg,rgba(6,18,31,.9),rgba(6,18,31,.52),rgba(6,18,31,.18))}
-.recommend-banner{background:linear-gradient(90deg,rgba(5,18,32,.92),rgba(8,22,38,.64),rgba(8,22,38,.2)),url('../assets/brand/aura-recommendation-banner.webp') center/cover;border-color:#3f85a3}
-.today-banner{background:linear-gradient(90deg,rgba(12,25,40,.88),rgba(13,28,43,.46),rgba(13,28,43,.12)),url('../assets/brand/aaj-ki-dhun-banner.webp') center/cover;border-color:#4c88b1}
+.recommend-banner{background:linear-gradient(90deg,rgba(5,18,32,.92),rgba(8,22,38,.64),rgba(8,22,38,.2)),url('../assets/brand/aura-recommendation-banner.webp?v=170') center/cover;border-color:#3f85a3}
+.today-banner{background:linear-gradient(90deg,rgba(12,25,40,.88),rgba(13,28,43,.46),rgba(13,28,43,.12)),url('../assets/brand/aaj-ki-dhun-banner.webp?v=170') center/cover;border-color:#4c88b1}
 .recommend-art{background:rgba(8,22,37,.45);backdrop-filter:blur(10px);border:1px solid rgba(156,225,255,.25)}
 .recent-grid{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding-bottom:2px;touch-action:pan-x}
 .recent-item{touch-action:pan-x;scroll-snap-align:start;flex:0 0 auto}
@@ -849,3 +849,26 @@ html{scroll-behavior:smooth}
 .sa-share-domain{font-size:11px;font-weight:750;color:var(--teal)}
 .sa-share-url{padding:10px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;overflow-wrap:anywhere;color:var(--sub);font-size:12px;margin-top:9px;user-select:text!important}
 @media(hover:none){.sa-player-v096 .icon-btn:hover,.sa-player-v096 .speed-btn:hover{transform:none!important;box-shadow:none!important}}
+
+
+/* SoundAura 17.0 — Shringaar: text-free art, readable labels, balanced spacing. */
+[data-account-only][hidden],[data-owner-only][hidden]{display:none!important}
+.discover-panel .tile.sa-art-tile{isolation:isolate;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;overflow:hidden;min-width:0;min-height:88px;aspect-ratio:3/4;padding:7px 2px!important;background:#0b2234;border:1px solid rgba(116,193,220,.24);border-radius:12px;color:#f6fbff;box-shadow:0 3px 12px rgba(0,0,0,.10);}
+.sa-art-tile .sa-tile-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2;pointer-events:none;}
+.discover-panel .sa-art-tile:before{z-index:-1;background:linear-gradient(180deg,rgba(2,13,24,.03) 12%,rgba(2,13,24,.15) 40%,rgba(2,13,24,.91) 100%);}
+.discover-panel .sa-art-tile .sa-tile-label{font-size:clamp(10px,1vw,12px);font-weight:650;line-height:1.15;padding:0 2px;white-space:normal;overflow-wrap:normal;word-break:normal;text-shadow:0 1px 4px #000;}
+.sa-tile-glyph{display:grid;place-items:center;margin:auto 0 2px;width:30px;height:30px;color:#f7edff;filter:drop-shadow(0 2px 5px #020c18);}
+.sa-tile-glyph svg{width:22px;height:22px;}
+.sa-art-tile:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
+@media(hover:hover) and (pointer:fine){.discover-panel .sa-art-tile:hover{border-color:var(--teal);}.sa-art-tile:hover .sa-tile-art{filter:brightness(1.1);}}
+.hero.daypart-morning{background-image:linear-gradient(90deg,rgba(5,18,31,.88),rgba(7,23,38,.57) 46%,rgba(7,23,38,.07) 100%),url('../assets/brand/morning-hero.webp?v=170')}
+.hero.daypart-afternoon{background-image:linear-gradient(90deg,rgba(5,18,31,.88),rgba(7,23,38,.57) 46%,rgba(7,23,38,.07) 100%),url('../assets/brand/afternoon-hero.webp?v=170')}
+.hero.daypart-evening{background-image:linear-gradient(90deg,rgba(5,18,31,.90),rgba(7,23,38,.58) 46%,rgba(7,23,38,.09) 100%),url('../assets/brand/evening-hero.webp?v=170')}
+.hero.daypart-night{background-image:linear-gradient(90deg,rgba(5,18,31,.90),rgba(7,23,38,.56) 46%,rgba(7,23,38,.06) 100%),url('../assets/brand/night-hero.webp?v=170')}
+.mini-feature.sun-card,.mini-feature.aura-card{background-position:center;background-size:cover;}
+.mini-feature:before{background:linear-gradient(90deg,rgba(6,18,31,.85),rgba(6,18,31,.48) 56%,rgba(6,18,31,.13))}
+.sa-share-site-preview{flex-direction:column;align-items:stretch;}
+.sa-share-site-preview img{width:100%;height:auto;aspect-ratio:auto;flex:0 0 auto;object-fit:contain;}
+.sa-share-downloads{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;}
+@media(max-width:750px){.discover-panel .tile.sa-art-tile{aspect-ratio:3/4;min-height:86px;max-height:150px}.discover-panel .sa-art-tile .sa-tile-label{font-size:12px;}}
+@media(prefers-reduced-motion:reduce){.sa-art-tile,.sa-tile-art{transition:none!important;}}
