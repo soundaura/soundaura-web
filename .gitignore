@@ -1,11 +1,32 @@
+# Live credentials must stay exclusively on Hostinger / private local development
+config/config.local.php
+.htpasswd
 .env
 .env.*
+*.sql
+*.db
+*.sqlite
+*.zip
+*.bak
+*.backup
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+vendor/
+.git/
+# Local reports, temporary tools, exports and old deployments
+reports/
+backups/
+windows_tools/
+tools/
+docs/
+public_html/
+public_html-*/
+css.*/
+js.*/
+data.*/
+# MP3 audio lives in separately managed volumes, not this website repo
 *.mp3
 *.wav
 *.flac
-*.sql
-*.zip
-reports/
-assets/thumbnails/embedded/
-node_modules/
-vendor/

@@ -1,0 +1,24 @@
+{
+  "release": "v0.9.6-clean-source",
+  "base": "v0.9.1",
+  "catalog": "v0.9.3 unchanged",
+  "database": "unchanged",
+  "audio_source_urls": "v0.9.3 GitHub paths preserved",
+  "changes": [
+    "Responsive portrait/landscape player",
+    "Search and sidebar automatic results navigation",
+    "Mobile edge-drag side panels",
+    "Multi-song playlist picker",
+    "Media Session notification controls",
+    "New-tab Owner Studio",
+    "Scrollable recently played",
+    "Dark PWA launch manifest and transparent PNG icons",
+    "Touch hover cleanup"
+  ],
+  "audio_file_paths_fixed": 394,
+  "catalog_tracks": 1316,
+  "notes": "GitHub renames: existing MP3 blobs reused. Original file, titles, IDs unchanged.",
+  "ui": "three-row player with single four-mode cycle; responsive controls",
+  "sharing": "site + individual song cards with correct OpenGraph metadata",
+  "git_deploy": "not linked automatically until configured in Hostinger"
+}

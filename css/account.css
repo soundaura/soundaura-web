@@ -1,0 +1,24 @@
+.sa-auth-backdrop[hidden]{display:none!important}
+.sa-auth-backdrop{position:fixed;inset:0;z-index:9999;background:rgba(2,9,19,.82);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px}
+.sa-auth-panel{background:linear-gradient(150deg,#102d42,#071827);border:1px solid #315873;color:#e4f5ff;box-shadow:0 40px 120px #000b;width:min(450px,100%);max-height:90vh;overflow-y:auto;border-radius:22px;padding:24px;font:inherit}
+.sa-auth-panel header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.sa-auth-panel h2{font-size:23px;margin:0;color:#d6f9ff}
+.sa-close{background:none;border:1px solid #5e8493;border-radius:50%;color:inherit;width:32px;height:32px;cursor:pointer;font-size:21px}
+.sa-auth-panel label{display:block;font-size:13px;margin:12px 0;color:#b8dae9}
+.sa-auth-panel input{display:block;width:100%;padding:12px;margin-top:5px;border:1px solid #385e75;color:#fff;background:#051725;border-radius:9px;box-sizing:border-box;font-size:16px}
+.sa-auth-panel button{cursor:pointer}
+.sa-auth-tabs,.sa-auth-actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.sa-auth-tabs button,.sa-auth-actions button,.sa-submit{border:1px solid #42758b;border-radius:9px;background:#12314a;color:#d8f5ff;padding:10px 13px;font:inherit}
+.sa-auth-tabs .active,.sa-submit{background:linear-gradient(120deg,#31d0d9,#0c8da8);color:#001b29;border:0;font-weight:700}
+.sa-submit{width:100%;margin:12px 0;padding:13px}
+.sa-auth-hint{font-size:12px;color:#b3d0da;line-height:1.5;margin-top:15px}
+.sa-auth-status{font-size:13px;min-height:1.6em;color:#8defe1;margin-top:11px;line-height:1.4}
+.sa-auth-status[data-bad="true"]{color:#ffbba6}
+.sa-auth-panel a{color:#72e6f0}
+.sa-conflict-summaries{display:grid;gap:8px;margin:12px 0}
+.sa-conflict-summaries p{border:1px solid #426779;border-radius:10px;padding:11px;margin:0;background:rgba(6,24,38,.6)}
+#saPasswordForm{border-top:1px solid #426779;margin-top:16px;padding-top:12px}
+#saPasswordForm label{display:block;margin-bottom:12px}
+#saPasswordForm input{display:block;box-sizing:border-box;width:100%;padding:10px;margin-top:4px;border:1px solid #476c81;border-radius:8px;background:#102638;color:#fff}
+
+.sa-analytics-optin{display:flex;align-items:center;gap:.65rem;font-size:.82rem;line-height:1.5;border:1px solid rgba(90,174,210,.25);border-radius:10px;padding:.7rem;margin:.7rem 0}.sa-analytics-optin input{accent-color:#20d4dd;inline-size:1.1rem;block-size:1.1rem;flex-shrink:0}

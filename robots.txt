@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /config/
+Disallow: /studio.php
+Disallow: /playback-audit.php
+Disallow: /source-mode-check.php

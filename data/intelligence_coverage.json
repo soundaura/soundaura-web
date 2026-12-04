@@ -1,0 +1,17 @@
+{
+  "version": "0.8.0",
+  "generatedOn": "2026-12-02",
+  "tracks": 1316,
+  "workReferencesChecked": 28,
+  "workReferenceRows": 67,
+  "possibleWorkRows": 9,
+  "notWebResearchedRows": 1240,
+  "rowsWithMoodHints": 751,
+  "rowsWithGenreHints": 424,
+  "rowsWithActivities": 505,
+  "rowsWithMehfilTags": 656,
+  "oldVersionFamilyRows": 308,
+  "missingEvidenceRecords": 0,
+  "workSourceStatusMeaning": "Work-level reference only; local MP3 was not matched by audio fingerprint.",
+  "moodLabelsMeaning": "Editorial guesses based on filenames, version hints and catalog genres\u2014not audio-based classification."
+}

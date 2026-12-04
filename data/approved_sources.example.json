@@ -1,0 +1,10 @@
+{
+  "note": "Example only. Never embed GitHub login tokens or private repository credentials in frontend.",
+  "sources": [
+    {
+      "songId": "your_owned_track_id",
+      "type": "authorised-public-audio",
+      "url": "https://your-authorised-domain.example/music/example.mp3"
+    }
+  ]
+}
