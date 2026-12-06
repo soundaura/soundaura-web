@@ -18,8 +18,8 @@ $html=str_replace('<script src="js/studio.js"></script>','<script src="js/studio
 
 // Prevent mixed cached Studio assets after deployment.
 foreach (['css/studio.css','data/catalog.js','js/studio.js','js/studio-cloud.js','js/kundali.js'] as $asset) {
-    $html=str_replace('src="'.$asset.'"','src="'.$asset.'?v=081-clean"',$html);
-    $html=str_replace('href="'.$asset.'"','href="'.$asset.'?v=081-clean"',$html);
+    $html=str_replace('src="'.$asset.'"','src="'.$asset.'?v=171-artwork"',$html);
+    $html=str_replace('href="'.$asset.'"','href="'.$asset.'?v=171-artwork"',$html);
 }
 header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');
