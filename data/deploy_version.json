@@ -1,5 +1,5 @@
 {
-  "release": "v17.1-artwork",
+  "release": "v18.0-nazariya",
   "base": "v0.9.6-clean-source",
   "catalog": "v0.9.3 + 469 custom artwork references",
   "database": "unchanged",
@@ -18,12 +18,13 @@
     "Four refreshed daypart banners and two feature banners",
     "Public sign-in and Connect Music entry points paused",
     "Versioned static assets and site share artwork downloads",
-    "Mapped 469 downloaded covers by exact song ID; retained 265 embedded references and existing default artwork for 582 unmapped tracks."
+    "Mapped 469 downloaded covers by exact song ID; retained 265 embedded references and existing default artwork for 582 unmapped tracks.",
+    "Added five instant-switch visual experiences with browser-local Nazariya selection and per-view accent overrides; catalog, audio sources, database and artwork mapping preserved."
   ],
   "audio_file_paths_fixed": 394,
   "catalog_tracks": 1316,
   "notes": "GitHub renames: existing MP3 blobs reused. Original file, titles, IDs unchanged.",
-  "ui": "Shringaar: 16 distinct discovery assets, guest-first navigation, preserved player",
+  "ui": "Five Nazariye: Shringaar (default), Saadgi, Khamoshi, Mehfil and Shola; one shared application.",
   "sharing": "Landscape social card and downloadable landscape/portrait art; per-song OpenGraph preserved",
   "git_deploy": "not linked automatically until configured in Hostinger",
   "artwork": {
@@ -32,5 +33,17 @@
     "default": 582,
     "review_required": 478,
     "unresolved": 104
+  },
+  "nazariya": {
+    "default": "shringaar",
+    "views": [
+      "shringaar",
+      "saadgi",
+      "khamoshi",
+      "mehfil",
+      "shola"
+    ],
+    "storage": "soundaura-nazariya-v1",
+    "accent_storage": "soundaura-nazariya-accents-v1"
   }
 }

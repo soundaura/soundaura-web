@@ -67,7 +67,7 @@ $html=preg_replace('/<title>.*?<\/title>/is',$metaTags,$html,1);
 
 $script='<script>window.SOUNDAURA_BOOTSTRAP='.json_encode($boot,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE).';window.SOUNDAURA_PUBLISHED_OVERRIDES='.json_encode($overrides,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE).';window.SOUNDAURA_SHARED_SONG_ID='.json_encode($shareSongId,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE).';</script>';
 $html=preg_replace_callback('/<script src="data\/catalog\.js(?:\?[^"]*)?"><\/script>/', static fn($m) => $script.$m[0], $html, 1);
-$html=str_replace('<script src="js/app.js?v=171-artwork"></script>','<script src="js/app.js?v=171-artwork"></script><script src="js/account.js?v=170"></script>',$html);
+$html=str_replace('<script src="js/app.js?v=180-nazariya"></script>','<script src="js/app.js?v=180-nazariya"></script><script src="js/account.js?v=170"></script>',$html);
 
 // Version static resource references after bootstrap script injection.
 foreach (['css/account.css','data/catalog.js','data/media_sources.js'] as $asset) {

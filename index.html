@@ -18,12 +18,14 @@
   <link rel="manifest" href="manifest.webmanifest?v=170" />
   <link rel="apple-touch-startup-image" href="assets/brand/soundaura-splash-screen.webp?v=170" />
   <meta name="description" content="SoundAura — a place to listen. Your personal music universe." />
-  <meta name="soundaura-build" content="v17.0" /><title>SoundAura — More than a player. A place to listen.</title>
+  <meta name="soundaura-build" content="v18.0" /><title>SoundAura — More than a player. A place to listen.</title>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32x32.png?v=170" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16x16.png?v=170" />
   <link rel="shortcut icon" href="assets/brand/soundaura-icon.ico?v=170" />
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=170" />
   <link rel="stylesheet" href="css/app.css?v=170" />
+  <script src="js/nazariya.js?v=180"></script>
+  <link rel="stylesheet" href="css/nazariya.css?v=180" />
 </head>
 <body data-theme="dark">
   <header class="topbar">
@@ -63,7 +65,7 @@
         <button class="side-link" data-action="resume"><span data-i="clock"></span>Smart Resume <span id="resumeSwitch" class="switch on"></span></button>
         <a class="side-link admin-link" data-owner-only hidden href="studio.php" target="_blank" rel="noopener noreferrer"><span data-i="settings"></span>SoundAura Studio <span class="side-count">↗</span></a>
       </div>
-      <div class="sidebar-footer"><span class="tiny-dot"></span> SoundAura <span class="side-sub">v17.0</span></div>
+      <div class="sidebar-footer"><span class="tiny-dot"></span> SoundAura <span class="side-sub">v18.0</span></div>
     </aside>
 
     <main class="main-content" id="mainContent">
@@ -168,6 +170,6 @@
   <input type="file" id="importPicker" hidden accept=".json,application/json" />
   <audio id="audio" preload="metadata"></audio>
   <script src="data/catalog.js?v=171-artwork"></script><script src="data/media_sources.js"></script>
-  <script src="data/intelligence_catalog-v081.js"></script><script src="js/intelligence_engine-v081.js"></script><script src="js/app.js?v=171-artwork"></script>
+  <script src="data/intelligence_catalog-v081.js"></script><script src="js/intelligence_engine-v081.js"></script><script src="js/app.js?v=180-nazariya"></script>
 </body>
 </html>
