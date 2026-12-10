@@ -22,3 +22,15 @@
 #saPasswordForm input{display:block;box-sizing:border-box;width:100%;padding:10px;margin-top:4px;border:1px solid #476c81;border-radius:8px;background:#102638;color:#fff}
 
 .sa-analytics-optin{display:flex;align-items:center;gap:.65rem;font-size:.82rem;line-height:1.5;border:1px solid rgba(90,174,210,.25);border-radius:10px;padding:.7rem;margin:.7rem 0}.sa-analytics-optin input{accent-color:#20d4dd;inline-size:1.1rem;block-size:1.1rem;flex-shrink:0}
+
+/* Keep the account label readable in compact and landscape headers. */
+.topbar .top-actions button[data-sa-account-entry] {
+ display:inline-flex!important; width:auto!important; min-width:44px!important;
+ align-items:center; justify-content:center; padding:4px 8px!important;
+}
+.topbar .top-actions [data-sa-account-entry] .sa-profile-name {
+ display:inline!important; max-width:7em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.topbar .top-actions [data-sa-account-entry] .avatar,
+.topbar .top-actions [data-sa-account-entry] .sa-mobile-account-label,
+.topbar .top-actions [data-sa-account-entry]>svg { display:none!important }
