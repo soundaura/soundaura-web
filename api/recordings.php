@@ -11,7 +11,7 @@ function fm_static_tracks(): array {
 }
 function fm_extra_tracks(): array {
     $result=[];
-    foreach(sa_db()->query('SELECT t.*,o.metadata_json FROM sa_recordings t LEFT JOIN song_metadata_overrides o ON o.song_id=t.track_id') as $r){
+    foreach(sa_db()->query('SELECT t.*,o.metadata_json FROM sa_recordings t LEFT JOIN song_metadata_overrides o ON o.song_id=t.track_id COLLATE utf8mb4_unicode_ci') as $r){
         $t=json_decode($r['track_json'],true,32,JSON_THROW_ON_ERROR);
         if($r['metadata_json'])$t=array_replace($t,json_decode($r['metadata_json'],true,32,JSON_THROW_ON_ERROR));
         if($r['audio_hash']) $t['hostedAudio']='api/media.php?id='.rawurlencode($r['track_id']);

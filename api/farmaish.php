@@ -12,6 +12,7 @@ function fm_text(array $data,string $key,int $max,bool $required=true): string {
 function fm_query(string $sql,array $args=[]): PDOStatement {
     $q=sa_db()->prepare($sql);$q->execute($args);return $q;
 }
+$stage='ACCOUNT';
 try {
     $action=$_GET['action']??'mine';
     $method=$_SERVER['REQUEST_METHOD'];
@@ -20,6 +21,7 @@ try {
     if($method==='POST')sa_require_csrf();
     if(in_array($action,['queue','publish','edit','status'],true))sa_owner();
     session_write_close();
+    $stage='REQUEST';
     if($action==='count'&&$method==='GET'){
         if(($_GET['studio']??'')==='1' && $user['role']==='owner')
             $count=fm_query("SELECT COUNT(*) FROM sa_requests WHERE status='Pending'")->fetchColumn();
@@ -28,8 +30,11 @@ try {
     }
     if($action==='mine'&&$method==='GET'){
         $requests=fm_query('SELECT id,title,artist,rendition,note,status,track_id FROM sa_requests WHERE user_id=? ORDER BY id DESC',[$uid])->fetchAll();
+        $stage='INBOX';
         $alerts=fm_query('SELECT a.id,a.is_read,a.status,r.title,r.rendition,r.track_id FROM sa_request_alerts a JOIN sa_requests r ON r.id=a.request_id WHERE r.user_id=? ORDER BY a.id DESC',[$uid])->fetchAll();
-        sa_json(200,['ok'=>true,'requests'=>$requests,'alerts'=>$alerts,'settings'=>fm_settings($uid),'recordings'=>fm_extra_tracks()]);
+        $stage='SETTINGS';$settings=fm_settings($uid);
+        $stage='CATALOG';$recordings=fm_extra_tracks();
+        sa_json(200,['ok'=>true,'requests'=>$requests,'alerts'=>$alerts,'settings'=>$settings,'recordings'=>$recordings]);
     }
     if($action==='queue'&&$method==='GET'){
         $rows=fm_query('SELECT r.*,u.display_name FROM sa_requests r JOIN users u ON u.id=r.user_id ORDER BY r.id DESC')->fetchAll();
@@ -113,6 +118,8 @@ try {
 }catch(Throwable $e){
     if(isset($pdo)&&$pdo->inTransaction())$pdo->rollBack();
     if($e instanceof PDOException && (int)($e->errorInfo[1]??0)===1146)sa_error(503,'Import phase2_farmaish.sql into the active SoundAura database.');
-    error_log('SoundAura Farmaish failure: '.get_class($e));
-    sa_error(500,'Could not complete the change. Check the connection and retry.');
+    $kind=$e instanceof PDOException ? 'DB-'.(int)($e->errorInfo[1]??0) : ($e instanceof JsonException?'JSON':'PHP');
+    $code='FM-'.$stage.'-'.$kind;
+    error_log('SoundAura Farmaish failure: '.$code.' ('.get_class($e).')');
+    sa_error(500,'Farmaish could not complete this request. Setup code: '.$code);
 }
