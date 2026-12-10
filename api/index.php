@@ -109,6 +109,9 @@ try {
        // Never allow arbitrary IDs to create fake recordings.
        $raw=file_get_contents(dirname(__DIR__).'/data/catalog.json');$catalog=json_decode($raw,true);
        $found=false;foreach(($catalog['tracks']??[]) as $song){if(is_array($song)&&($song['id']??null)===$id){$found=true;break;}}
+       if(!$found && str_starts_with($id,'sa_')){
+         $lookup=sa_db()->prepare('SELECT track_id FROM sa_recordings WHERE track_id=?');$lookup->execute([$id]);$found=(bool)$lookup->fetchColumn();
+       }
        if(!$found)sa_error(404,'Song not in the catalog');
        $info=$b['metadata']??[];if(!is_array($info))sa_error(422,'Invalid metadata');
        $fields=['title','artist','album','genre','mood','version'];$approved=[];

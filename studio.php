@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require __DIR__.'/api/bootstrap.php';
+require __DIR__.'/api/recordings.php';
 try {
   $user=sa_current_user(false);
   if(!$user || $user['role']!=='owner') {http_response_code(403);header('Content-Type: text/html; charset=utf-8');echo '<h2>Owner login required</h2><p><a href="index.php">Sign in to SoundAura</a>, then open Studio again.</p>';exit;}
@@ -16,6 +16,10 @@ $script='<script>window.SOUNDAURA_ADMIN='.json_encode($boot,JSON_HEX_TAG|JSON_HE
 $html=str_replace('<script src="data/catalog.js"></script>',$script.'<script src="data/catalog.js"></script>',$html);
 $html=str_replace('<script src="js/studio.js"></script>','<script src="js/studio.js"></script><script src="js/studio-cloud.js"></script>',$html);
 
+$html=str_replace('<script src="js/studio.js">',fm_page_data($user).'<script src="js/farmaish-catalog.js?v=201"></script><script src="js/studio.js">',$html);
+$html=str_replace('</head>','<link rel="stylesheet" href="css/farmaish.css?v=201"></head>',$html);
+$html=str_replace('</body>','<script src="js/farmaish.js?v=201"></script></body>',$html);
+$html=str_replace('<button data-panel="upload"','<button type="button" class="studio-link" id="fmOpen">♫ &nbsp; Farmaish <span id="fmBadge"></span></button><button data-panel="upload"',$html);
 // Prevent mixed cached Studio assets after deployment.
 foreach (['css/studio.css','data/catalog.js','js/studio.js','js/studio-cloud.js','js/kundali.js'] as $asset) {
     $html=str_replace('src="'.$asset.'"','src="'.$asset.'?v=171-artwork"',$html);

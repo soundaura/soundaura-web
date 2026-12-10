@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require __DIR__.'/api/bootstrap.php';
+require __DIR__.'/api/recordings.php';
 sa_session();
 $user=null;$state=null;$revision=0;$overrides=[];
 $configured=function_exists('sa_config_path') && is_file(sa_config_path());
@@ -44,6 +44,13 @@ if(isset($_GET['song']) && is_string($_GET['song'])){
  }
 }
 
+if(isset($requested) && preg_match('/^[a-zA-Z0-9_-]{4,80}$/D',$requested)){
+ try{
+  $q=sa_db()->prepare('SELECT track_json FROM sa_recordings WHERE track_id=?');$q->execute([$requested]);
+  if($json=$q->fetchColumn()){$shareSongId=$requested;$shareSongMeta=json_decode($json,true);}
+  if($shareSongMeta&&isset($overrides[$requested]))$shareSongMeta=array_replace($shareSongMeta,$overrides[$requested]);
+ }catch(Throwable $e){ /* Static links also work before Phase 2 migration. */ }
+}
 $html=file_get_contents(__DIR__.'/index.html');
 // On the PHP player the account entry is available to guests, including during setup.
 $html=str_replace('data-action="profile" data-account-only hidden','data-action="profile" data-sa-account-entry',$html);
@@ -84,7 +91,12 @@ $html=preg_replace('/<title>.*?<\/title>/is',$metaTags,$html,1);
 
 $script='<script>window.SOUNDAURA_BOOTSTRAP='.json_encode($boot,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE).';window.SOUNDAURA_PUBLISHED_OVERRIDES='.json_encode($overrides,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE).';window.SOUNDAURA_SHARED_SONG_ID='.json_encode($shareSongId,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE).';</script>';
 $html=preg_replace_callback('/<script src="data\/catalog\.js(?:\?[^"]*)?"><\/script>/', static fn($m) => $script.$m[0], $html, 1);
-$html=str_replace('<script src="js/app.js?v=180-nazariya"></script>','<script src="js/app.js?v=181-accounts"></script><script src="js/account.js?v=182-signin"></script>',$html);
+$html=str_replace('<script src="js/app.js?v=180-nazariya"></script>','<script src="js/app.js?v=201-farmaish"></script><script src="js/account.js?v=182-signin"></script>',$html);
+
+$html=str_replace('<script src="data/media_sources.js">',fm_page_data($user).'<script src="js/farmaish-catalog.js?v=201"></script><script src="data/media_sources.js">',$html);
+$html=str_replace('</body>','<script src="js/farmaish.js?v=201"></script></body>',$html);
+$html=str_replace('</head>','<link rel="stylesheet" href="css/farmaish.css?v=201"></head>',$html);
+$html=str_replace('<div class="side-label with-action">MY PLAYLISTS','<button type="button" class="side-link" id="fmOpen">♫ &nbsp; Farmaish <span id="fmBadge" class="side-count"></span></button><div class="side-label with-action">MY PLAYLISTS',$html);
 
 // Version static resource references after bootstrap script injection.
 foreach (['css/account.css','data/catalog.js','data/media_sources.js'] as $asset) {

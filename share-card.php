@@ -15,6 +15,16 @@ if(!is_file($dataPath))fallback($background);
 $catalog=json_decode((string)file_get_contents($dataPath),true);
 $song=null;
 foreach(($catalog['tracks']??[]) as $item){if(($item['id']??'')===$id){$song=$item;break;}}
+$hostedCover=null;
+try {
+ require_once __DIR__.'/api/recordings.php';
+ $q=sa_db()->prepare('SELECT track_json,cover_file FROM sa_recordings WHERE track_id=?');
+ $q->execute([$id]);
+ if($row=$q->fetch()){
+    $song=json_decode($row['track_json'],true);
+    if(preg_match('/^[a-f0-9]{64}\.(jpg|png|webp)$/D',(string)$row['cover_file']))$hostedCover=fm_dir().'/'.$row['cover_file'];
+ }
+} catch(Throwable $e){ /* Use the existing static cover when the database is unavailable. */ }
 if(!$song) fallback($background);
 $base=@imagecreatefromjpeg($background);
 if(!$base) fallback($background);
@@ -23,7 +33,9 @@ $coverPath=ltrim(str_replace('\\','/',$coverPath),'/');
 $root=realpath($siteRoot.'/assets/thumbnails');
 $full=realpath($siteRoot.'/'.$coverPath);
 $art=null;
-if($root&&$full&&str_starts_with($full,$root.DIRECTORY_SEPARATOR)&&is_file($full)){
+if($hostedCover && is_file($hostedCover)){
+  $art=@imagecreatefromstring((string)file_get_contents($hostedCover));
+}elseif($root&&$full&&str_starts_with($full,$root.DIRECTORY_SEPARATOR)&&is_file($full)){
   $bytes=@file_get_contents($full);
   if($bytes!==false && strlen($bytes)<8000000) $art=@imagecreatefromstring($bytes);
 }
