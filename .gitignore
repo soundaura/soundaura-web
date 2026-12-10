@@ -34,3 +34,7 @@ data.*/
 # Local-only archives and art working copies
 handover/
 extras/
+
+!database/schema.sql
+!database/phase1_migrate.sql
+soundaura-private/

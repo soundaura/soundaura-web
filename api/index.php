@@ -9,8 +9,12 @@ try {
     $method=$_SERVER['REQUEST_METHOD']??'GET';
     sa_session();
     if($method!=='GET')sa_require_csrf();
+    if(isset($_SERVER['HTTP_X_SOUNDAURA_ACCOUNT'])){
+        $expected=sa_current_user(true);
+        if((string)$expected['id']!==(string)$_SERVER['HTTP_X_SOUNDAURA_ACCOUNT'])sa_error(403,'Account changed. Reload to continue.');
+    }
     if($action==='me'&&$method==='GET'){
-        $configured=is_file(dirname(__DIR__).'/config/config.local.php');
+        $configured=is_file(sa_config_path());
         $user=$configured?sa_current_user(false):null;
         sa_json(200,['ok'=>true,'configured'=>$configured,'csrf'=>sa_csrf(),'user'=>$user?sa_public_user($user):null]);
     }
@@ -21,7 +25,7 @@ try {
         $bucket=sa_auth_bucket($email);if(sa_login_limited($bucket))sa_error(429,'Try again later');
         try{$q=sa_db()->prepare('INSERT INTO users(display_name,email,password_hash,role) VALUES(?,?,?,?)');$q->execute([$name,$email,password_hash($password,PASSWORD_DEFAULT),'member']);}
         catch(PDOException $e){sa_record_failure($bucket);if($e->getCode()==='23000')sa_error(409,'Email already registered');throw $e;}
-        session_regenerate_id(true);$_SESSION['uid']=(int)sa_db()->lastInsertId();
+        session_regenerate_id(true);$_SESSION['csrf']=bin2hex(random_bytes(32));$_SESSION['uid']=(int)sa_db()->lastInsertId();$_SESSION['auth_version']=1;
         $user=sa_current_user(true);sa_json(201,['ok'=>true,'user'=>sa_public_user($user)]);
     }
     if($action==='login'&&$method==='POST'){
@@ -29,8 +33,8 @@ try {
         $bucket=sa_auth_bucket($email);if(sa_login_limited($bucket))sa_error(429,'Too many attempts; try again in 15 minutes');
         $q=sa_db()->prepare('SELECT * FROM users WHERE email=? LIMIT 1');$q->execute([$email]);$u=$q->fetch();
         if(!$u||!$u['is_active']||!password_verify($password,$u['password_hash'])){sa_record_failure($bucket);sa_error(401,'Invalid email or password');}
-        if(password_needs_rehash($u['password_hash'],PASSWORD_DEFAULT))sa_db()->prepare('UPDATE users SET password_hash=? WHERE id=?')->execute([password_hash($password,PASSWORD_DEFAULT),$u['id']]);
-        session_regenerate_id(true);$_SESSION['uid']=(int)$u['id'];
+        if(password_needs_rehash($u['password_hash'],PASSWORD_DEFAULT))sa_db()->prepare('UPDATE users SET password_hash=? WHERE id=? AND password_hash=?')->execute([password_hash($password,PASSWORD_DEFAULT),$u['id'],$u['password_hash']]);
+        session_regenerate_id(true);$_SESSION['csrf']=bin2hex(random_bytes(32));$_SESSION['uid']=(int)$u['id'];$_SESSION['auth_version']=(int)$u['auth_version'];
         sa_json(200,['ok'=>true,'user'=>sa_public_user($u)]);
     }
     if($action==='logout'&&$method==='POST'){
@@ -39,13 +43,14 @@ try {
     if($action==='state'&&$method==='GET'){
         $u=sa_current_user(true);
         $q=sa_db()->prepare('SELECT state_json,revision,updated_at FROM user_library_state WHERE user_id=?');$q->execute([$u['id']]);$r=$q->fetch();
-        sa_json(200,['ok'=>true,'state'=>$r?json_decode($r['state_json'],true):null,'revision'=>$r?(int)$r['revision']:0,'updated_at'=>$r['updated_at']??null]);
+        sa_json(200,['ok'=>true,'state'=>$r?json_decode($r['state_json']):null,'revision'=>$r?(int)$r['revision']:0,'updated_at'=>$r['updated_at']??null]);
     }
     if($action==='state'&&$method==='POST'){
         $u=sa_current_user(true);$b=sa_body(195000);if(!isset($b['state'])||!is_array($b['state'])||array_is_list($b['state']))sa_error(422,'Invalid library state');$state=sa_state_validate($b['state']);$revision=$b['revision']??null;
         if(!is_int($revision)||$revision<0)sa_error(422,'Missing valid revision');
         $pdo=sa_db();$pdo->beginTransaction();
         try {
+          $pdo->prepare('SELECT id FROM users WHERE id=? FOR UPDATE')->execute([$u['id']]);
           $q=$pdo->prepare('SELECT revision FROM user_library_state WHERE user_id=? FOR UPDATE');$q->execute([$u['id']]);$old=$q->fetchColumn();
           $current=$old===false?0:(int)$old;
           if($current!==$revision){$pdo->rollBack();sa_json(409,['ok'=>false,'code'=>'REVISION_CONFLICT','error'=>'A newer library snapshot exists. Review before replacing it.','current_revision'=>$current]);}
@@ -59,7 +64,10 @@ try {
       $u=sa_current_user(true);$b=sa_body(2048);$old=(string)($b['current_password']??'');$new=(string)($b['new_password']??'');sa_valid_password($new);
       $q=sa_db()->prepare('SELECT password_hash FROM users WHERE id=?');$q->execute([$u['id']]);$hash=$q->fetchColumn();
       if(!$hash||!password_verify($old,(string)$hash))sa_error(403,'Current password is incorrect');
-      sa_db()->prepare('UPDATE users SET password_hash=? WHERE id=?')->execute([password_hash($new,PASSWORD_DEFAULT),$u['id']]);
+      $update=sa_db()->prepare('UPDATE users SET password_hash=?,auth_version=auth_version+1 WHERE id=? AND password_hash=?');
+      $update->execute([password_hash($new,PASSWORD_DEFAULT),$u['id'],$hash]);
+      if(!$update->rowCount())sa_error(409,'Password changed. Sign in again.');
+      $_SESSION['auth_version']=(int)$u['auth_version']+1;
       session_regenerate_id(true);sa_json(200,['ok'=>true,'message'=>'Password updated']);
     }
     // Owner-approved account creation. No self-registration is required.
@@ -112,7 +120,7 @@ try {
     }
     sa_error(404,'Unknown API route');
 } catch(Throwable $e) {
-    error_log('SoundAura API failure ['.($action??'unknown').']: '.$e->getMessage());
+    error_log('SoundAura API request failed ('.get_class($e).')');
     if ($e instanceof RuntimeException && in_array($e->getMessage(),['NOT_CONFIGURED','BAD_CONFIGURATION'],true))sa_error(503,'Database setup is not complete');
     sa_error(500,'Server error. Check private server logs.');
 }

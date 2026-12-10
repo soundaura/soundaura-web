@@ -2,10 +2,14 @@
 declare(strict_types=1);
 
 // HTML pages and API both load this file. Never expose credentials or raw DB errors.
+function sa_config_path(): string {
+    $private = dirname(__DIR__, 2).'/soundaura-private/config.local.php';
+    return is_file($private) ? $private : dirname(__DIR__).'/config/config.local.php';
+}
 function sa_config(): array {
     static $cfg = null;
     if ($cfg !== null) return $cfg;
-    $path = dirname(__DIR__) . '/config/config.local.php';
+    $path = sa_config_path();
     if (!is_file($path)) throw new RuntimeException('NOT_CONFIGURED');
     $cfg = require $path;
     foreach (['db_host','db_port','db_name','db_user','db_pass','site_url'] as $key) {
@@ -77,9 +81,9 @@ function sa_current_user(bool $required=false): ?array {
     sa_session();
     $uid=(int)($_SESSION['uid']??0);
     if (!$uid) { if ($required) sa_error(401,'Sign in required'); return null; }
-    $q=sa_db()->prepare('SELECT id,display_name,email,role,is_active FROM users WHERE id=? LIMIT 1');
+    $q=sa_db()->prepare('SELECT id,display_name,email,role,is_active,auth_version FROM users WHERE id=? LIMIT 1');
     $q->execute([$uid]);$user=$q->fetch();
-    if (!$user || !$user['is_active']) { unset($_SESSION['uid']); if($required)sa_error(401,'Account unavailable'); return null; }
+    if (!$user || !$user['is_active'] || (int)$user['auth_version'] !== (int)($_SESSION['auth_version'] ?? 1)) { unset($_SESSION['uid']); if($required)sa_error(401,'Account unavailable'); return null; }
     return $user;
 }
 function sa_owner(): array {
@@ -93,7 +97,7 @@ function sa_valid_email(string $email): string {
     return $email;
 }
 function sa_valid_password(string $pass): void {
-    if(strlen($pass)<12 || strlen($pass)>200) sa_error(422,'Use a password of 12–200 characters');
+    if(strlen($pass)<12 || strlen($pass)>72 || str_contains($pass, "\0")) sa_error(422,'Use a password of 12–72 bytes');
 }
 function sa_auth_bucket(string $email): string {
     // Privacy: store only a pseudonymous digest, not a raw IP address.
@@ -111,7 +115,7 @@ function sa_public_user(array $u): array {
 }
 function sa_state_validate(array $state): array {
     // Allowlisted, size-bounded snapshot of user-owned preferences. Never accept client-supplied user_id/role.
-    $fields=['favorites','lists','history','counts','volume','resume','last','eq','eqPreset','eqCustom','layout','accent','fontScale','density','tableHeight','leftOpen','rightOpen','leftWidth','rightWidth','sections','cards','theme','speed','positions','queue','queueIndex','playOnce','analyticsOptIn'];
+    $fields=['favorites','lists','history','counts','volume','resume','last','eq','eqPreset','eqCustom','layout','accent','fontScale','density','tableHeight','leftOpen','rightOpen','leftWidth','rightWidth','sections','cards','theme','speed','positions','queue','queueIndex','playOnce','repeat','shuffle','analyticsOptIn'];
     $out=[];
     foreach ($fields as $field) if (array_key_exists($field,$state)) $out[$field]=$state[$field];
     foreach (['favorites','history','queue'] as $key) if (isset($out[$key])) {
@@ -119,18 +123,19 @@ function sa_state_validate(array $state): array {
         $out[$key]=array_values(array_slice(array_filter($out[$key],fn($v)=>is_string($v)&&strlen($v)<=80),0,$key==='queue'?1500:($key==='history'?80:1800)));
     }
     if(isset($out['lists'])) {
-        if (!is_array($out['lists'])||(array_is_list($out['lists']) && $out['lists']!==[])||count($out['lists'])>120)sa_error(422,'Invalid playlists');
+        if (!is_array($out['lists'])||count($out['lists'])>120)sa_error(422,'Invalid playlists');
         $lists=[];
         foreach($out['lists'] as $name=>$ids){
-          if(!is_string($name)||strlen($name)>100||!is_array($ids)||!array_is_list($ids))continue;
+          $name=(string)$name;
+          if(strlen($name)>100||!is_array($ids)||!array_is_list($ids))continue;
           $lists[$name]=array_values(array_slice(array_filter($ids,fn($v)=>is_string($v)&&strlen($v)<=80),0,1800));
         }
-        $out['lists']=$lists ?: (object)[];
+        $out['lists']=(object)$lists;
     }
     foreach (['counts','positions'] as $key) if(isset($out[$key])){
        if(!is_array($out[$key])||(array_is_list($out[$key]) && $out[$key]!==[])||count($out[$key])>2500)sa_error(422,'Invalid '.$key);
-       $clean=[];foreach($out[$key] as $id=>$value)if(is_string($id)&&strlen($id)<=80&&is_numeric($value))$clean[$id]=max(0,min(10000000,(float)$value));
-       $out[$key]=$clean ?: (object)[];
+       $clean=[];foreach($out[$key] as $id=>$value)if(strlen((string)$id)<=80&&is_numeric($value))$clean[$id]=max(0,min(10000000,(float)$value));
+       $out[$key]=(object)$clean;
     }
     // Listening-count telemetry must be explicitly opted in; essential favorites,
     // playlists and personal resume information remain usable without analytics.
