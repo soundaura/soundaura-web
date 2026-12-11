@@ -32,7 +32,7 @@ function renderAura(){const cards=$('auraCards');if(!cards||!aura)return;
  $('auraSubline').textContent=auraMode+' · '+desc;
  $('auraCoverage').textContent='Only source-backed release details are marked researched.';
  cards.innerHTML=picks.map(p=>{const s=byId.get(p.id),meta=getKundali(s)||{};
-  return `<div class="aura-pick"><button class="aura-pick-main" data-action="play-song" data-id="${esc(s.id)}" title="Play ${esc(s.title)}"><img ${imgAttr(s)} alt=""><span><b>${esc(s.title)}</b><small>${esc(s.artist)} · ${esc(s.version)}</small><em>${esc(p.reason)}</em></span></button><button class="aura-more" data-action="details" data-id="${esc(s.id)}" title="View song kundali">ⓘ</button></div>`
+  return `<div class="aura-pick"><button class="aura-pick-main" data-action="play-song" data-id="${esc(s.id)}" title="Play ${esc(s.title)}"><img ${imgAttr(s)} alt=""><span><b>${esc(s.title)}</b><small>${esc(s.artist)} · ${esc(s.version)}</small><em>${esc(p.reason)}</em></span></button><button class="aura-more" data-action="details" data-id="${esc(s.id)}" title="Open Dhun Diary">ⓘ</button></div>`
  }).join('')||'<p class="empty-hint">This mood has no confident matches yet; try For You or Surprise.</p>';
 }
 function startAura(mode=auraMode){const picks=auraPicks(mode,15);if(!picks.length){toast('No matching songs for this mood. Try For You.');return;}
@@ -612,7 +612,7 @@ $('modalShade').addEventListener('input',e=>{if(e.target.id==='saPickerSearch')r
 $('modalShade').addEventListener('change',e=>{const id=e.target.dataset.saPick;if(!id||!byId.has(id))return;if(e.target.checked)saPickerSelection.add(id);else saPickerSelection.delete(id);const btn=$('saPickerApply');if(btn){btn.textContent='Add selected ('+saPickerSelection.size+')';btn.disabled=!saPickerSelection.size;}});
 
 function action(name,el){const id=el?.dataset.id;const label=el?.dataset.name;if(el?.closest?.('.sa-context-menu'))closeContextMenu();switch(name){
- case 'about':showModal('About SoundAura','<p>More than a player. A place to listen.</p><p>Revisit a favourite, discover a new voice, or send a Farmaish.</p>');break;
+ case 'about':showModal('About SoundAura','<article class="about-soundaura"><img src="assets/brand/soundaura-share-card.jpg" width="1731" height="909" alt="SoundAura beneath a moonlit sky"><div><h3>More than a player. A place to listen.</h3><p>Wahi purani ghazal phir se sunni ho, ya kisi shaam ek nayi dhun mil jaaye. Apni pasand sambhaal kar rakho, aur jis gaane ki kami lage, uski Farmaish bhej do.</p></div></article>');break;
  case 'suggest-refresh':refreshSimilar();toast('Recommendations refreshed');break;
  case 'queue-current':if(current())action('queue-add',{dataset:{id:st.currentId}});else toast('Choose a song first');break;
  case 'row-menu':{const r=el.getBoundingClientRect();showContextMenu(el,r.right,r.bottom);break;}

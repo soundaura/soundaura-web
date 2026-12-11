@@ -38,10 +38,10 @@ function render(){const q=search.value.trim().toLowerCase();
    content.append(tag('small','',`Tag confidence: ${s.tagConfidence}. No automatic publication; source lists do not prove local MP3 identity.`));
    row.append(content);list.append(row);
  }
- stats.textContent=`${songs.length} song kundalis · ${songs.filter(s=>s.researchStatus==='WORK_LEVEL_SOURCE_FOUND').length} work-referenced recordings · ${songs.filter(s=>s.creditConflict).length} credit flags · ${songs.filter(s=>s.moods?.length).length} with mood suggestions. Showing ${Math.min(rows.length,100)} of ${rows.length}.`;
+ stats.textContent=`${songs.length} recording profiles · ${songs.filter(s=>s.researchStatus==='WORK_LEVEL_SOURCE_FOUND').length} work-referenced recordings · ${songs.filter(s=>s.creditConflict).length} credit flags · ${songs.filter(s=>s.moods?.length).length} with mood suggestions. Showing ${Math.min(rows.length,100)} of ${rows.length}.`;
 }
 fetch('data/intelligence_catalog.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Intelligence catalog missing');return r.json()}).then(d=>{
  songs=Array.isArray(d.tracks)?d.tracks:[];if(genre){let options=[...new Set(songs.map(s=>s.genreSuggestion||'Unclassified'))].sort();for(const name of options){const op=document.createElement('option');op.value=name;op.textContent=name;genre.append(op)}}render();
-}).catch(e=>stats.textContent='Unable to load Song Kundali: '+e.message);
+}).catch(e=>stats.textContent='Unable to load Dhun Diary: '+e.message);
 for(const el of [search,filter,genre])if(el)el.addEventListener(el===search?'input':'change',render);
 })();
