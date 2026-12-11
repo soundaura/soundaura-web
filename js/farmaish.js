@@ -27,7 +27,7 @@ const label=t=>[t.title,t.artist,t.version].filter(Boolean).join(' · ');
 const textField=(key,title,value='',required=true,max=180)=>`<label>${title}<input name="${key}" maxlength="${max}" ${required?'required':''} value="${esc(value)}"></label>`;
 const btn=(action,text,value='')=>`<button type="button" data-fm="${action}" data-value="${esc(value)}">${esc(text)}</button>`;
 const tabs=studio?['Queue','Publish / edit']:['Request a song','My Requests','Inbox','Settings'];
-function navBar(){nav.innerHTML=tabs.map(name=>`<button type="button" data-tab="${name}" aria-current="${name===tab}">${esc(name)}${name==='Inbox'&&unread()?' ('+unread()+')':''}</button>`).join('');}
+function navBar(){nav.innerHTML=tabs.map(name=>`<button type="button" data-tab="${name}" aria-current="${name===tab}">${esc(studio?(name==='Queue'?'Listener requests':'Upload or edit a song'):name)}${name==='Inbox'&&unread()?' ('+unread()+')':''}</button>`).join('');}
 function unread(){return (data.alerts||[]).filter(a=>!Number(a.is_read)).length;}
 function paintBadge(n=studio?(data.rows||[]).filter(r=>r.status==='Pending').length:unread()){badge.textContent=n?String(n):'';opener.setAttribute('aria-label',n?'Farmaish, '+n+(studio?' pending':' unread'):'Farmaish');}
 async function api(action,payload){
@@ -38,7 +38,7 @@ async function api(action,payload){
    else{headers['Content-Type']='application/json';options.body=JSON.stringify(payload);}
  }
  const res=await fetch('api/farmaish.php?action='+action,options);
- let json;try{json=await res.json();}catch{throw Error(res.status===413?'Upload exceeds the hosting size limit.':'Server response unavailable. Check PHP and the Phase 2 migration.');}
+ let json;try{json=await res.json();}catch{throw Error(res.status===413?'Upload exceeds the hosting size limit.':'SoundAura could not finish the request. Try again.');}
  if(!res.ok||!json.ok)throw Error(json.error||'Could not save. Please retry.');
  return json;
 }
@@ -201,7 +201,7 @@ body.addEventListener('submit',async e=>{
 });
 if(studio){
  const upload=document.querySelector('#uploadPanel');
- if(upload){upload.innerHTML='<h2>Recordings & artwork</h2><p>Publish an MP3 or edit a recording and its cover.</p><button id="fmStudioUpload">Publish / edit recording</button>';upload.querySelector('button').onclick=()=>{selection=null;open('Publish / edit');};}
+ if(upload){upload.innerHTML='<h2>Upload a song</h2><p>Choose an MP3 and optional cover. Published songs appear in All Songs.</p><button id="fmStudioUpload">Upload or edit a song</button>';upload.querySelector('button').onclick=()=>{selection=null;open('Publish / edit');};}
  const saved=sessionStorage.getItem('sa:fmPublished');if(saved){
    sessionStorage.removeItem('sa:fmPublished');try{
      const result=JSON.parse(saved);open('Queue').then(()=>{if(result.request&&data.rows?.some(r=>String(r.id)===String(result.request))){manage(result.request);preview(result.id);}status((result.upload?'MP3 stored on Hostinger. Identical audio uses the same catalogue ID. ':'Recording updated. ')+(result.request?'Preview it to complete the request.':'It is now in the player catalogue.'));});

@@ -19,7 +19,7 @@ try {
         sa_json(200,['ok'=>true,'configured'=>$configured,'csrf'=>sa_csrf(),'user'=>$user?sa_public_user($user):null]);
     }
     if($action==='register'&&$method==='POST'){
-        $cfg=sa_config();if(empty($cfg['allow_registration']))sa_error(403,'Registration is not enabled yet');
+        // Public sign-up always creates a listener. The INSERT fixes the role on the server.
         $b=sa_body(4096);$email=sa_valid_email((string)($b['email']??''));$password=(string)($b['password']??'');sa_valid_password($password);
         $name=trim((string)($b['display_name']??''));if(strlen($name)<2||strlen($name)>80)sa_error(422,'Display name must be 2–80 characters');
         $bucket=sa_auth_bucket($email);if(sa_login_limited($bucket))sa_error(429,'Try again later');

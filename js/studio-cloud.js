@@ -8,9 +8,9 @@ Promise.all([api('admin_overrides'),api('admin_stats')]).then(([meta,data])=>{
  const heading=document.createElement('h3');heading.textContent='Live Owner Analytics';box.append(heading);
  const p=document.createElement('p');p.textContent=`Registered accounts: ${stats.users} · Synced libraries: ${stats.synced_accounts} · Server metadata overrides: ${stats.reviewed_tracks}`;box.append(p);
  document.querySelector('.studio-heading')?.after(box);
-}).catch(e=>toast('Studio database connection: '+e.message));
+}).catch(e=>toast('Studio could not load: '+e.message));
 window.addEventListener('soundaura:metadata-edit',async e=>{
- try{await api('admin_override',e.detail);toast('✓ Metadata published to database. Refresh the player to see changes.')}catch(err){toast('Not published (local copy retained): '+err.message)}
+ try{await api('admin_override',e.detail);toast('✓ Song details saved. Refresh the player to see them.')}catch(err){toast('Not published (local copy retained): '+err.message)}
 });
 })();
 
@@ -26,15 +26,15 @@ async function api(action,payload){const opt={credentials:'same-origin',headers:
 async function refresh(){root.replaceChildren();try{const response=await api('admin_members');const members=response.members;
   if(!members.length){root.textContent='No accounts yet.';return}
   for(const m of members){const row=document.createElement('div');row.className='sa-member-row';const left=document.createElement('div');
-   const title=document.createElement('b');title.textContent=m.display_name+' · '+m.role;const small=document.createElement('small');small.textContent=m.email+' · '+(m.is_active?'Active':'Disabled');left.append(title,small);row.append(left);
+   const title=document.createElement('b');title.textContent=m.display_name+' · '+(m.role==='owner'?'Owner':'Listener');const small=document.createElement('small');small.textContent=m.email+' · '+(m.is_active?'Active':'Disabled');left.append(title,small);row.append(left);
    if(m.role==='member'){const btn=document.createElement('button');btn.textContent=m.is_active?'Disable account':'Enable account';btn.addEventListener('click',async()=>{
-    if(!confirm((m.is_active?'Disable':'Enable')+' this member account?'))return;
+    if(!confirm((m.is_active?'Disable':'Enable')+' this listener account?'))return;
     btn.disabled=true;try{await api('admin_member_status',{id:m.id,is_active:!m.is_active});notice('Account updated.');await refresh()}catch(e){btn.disabled=false;notice(e.message)}
    });row.append(btn)}root.append(row)
   }
  }catch(e){root.textContent='Unable to load accounts: '+e.message}}
 form.addEventListener('submit',async e=>{e.preventDefault();const btn=form.querySelector('button[type=submit]');btn.disabled=true;
- try{await api('admin_member_create',{display_name:form.elements.display_name.value,email:form.elements.email.value,password:form.elements.password.value});form.reset();notice('Member created. Share credentials privately; member can change password in My Aura.');await refresh()}
- catch(e){notice('Could not create member: '+e.message)}finally{btn.disabled=false}
+ try{await api('admin_member_create',{display_name:form.elements.display_name.value,email:form.elements.email.value,password:form.elements.password.value});form.reset();notice('Listener account created. They can change their password in My Aura.');await refresh()}
+ catch(e){notice('Could not create account: '+e.message)}finally{btn.disabled=false}
 });refresh();
 })();

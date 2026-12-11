@@ -1,0 +1,37 @@
+body *{scrollbar-color:color-mix(in srgb,var(--teal) 64%,var(--muted)) var(--panel)!important;scrollbar-width:thin}
+body :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+body button:active{filter:brightness(.9)}
+body input[type=range],body input[type=checkbox]{accent-color:var(--teal)}
+body .brand img.listening-wordmark{display:block!important;width:clamp(74px,11vw,144px)!important;height:auto!important;aspect-ratio:3/1;object-fit:contain}
+#launchArt{position:fixed;inset:0;background:#071825;display:grid;place-items:center;z-index:9999;pointer-events:none;animation:sa-launch 1.25s ease both}
+#launchArt img{height:100%;width:100%;object-fit:contain}
+@keyframes sa-launch{0%,65%{opacity:1}100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#launchArt{display:none}body *,body *::after{scroll-behavior:auto!important;transition-duration:0s!important}}
+.small-section-title [data-action=suggest-refresh]{margin-inline-start:auto;font-size:22px;min-width:40px;min-height:40px}
+.sa-context-menu{max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain}
+body .song-row .table-actions [data-action=row-menu]{display:inline-grid!important;place-items:center}
+.sa-player-v096 .player-transport{box-sizing:border-box;padding-inline:max(env(safe-area-inset-left),clamp(4px,1.4vw,26px)) max(env(safe-area-inset-right),clamp(4px,1.4vw,26px))}
+.sa-player-queue[aria-expanded=true]{color:var(--teal);outline:1px solid currentColor}
+#modalShade.queue-dialog{bottom:var(--queue-player-height,130px);padding:6px;align-items:center}
+#modalShade.queue-dialog .modal{max-height:100%;display:flex;flex-flow:column}
+#modalShade.queue-dialog .modal-body{min-height:0;overflow:hidden;display:flex}
+#queueEditor{display:block;position:relative;width:100%;overflow:auto;max-height:min(48dvh,520px);overscroll-behavior:contain;scroll-behavior:auto}
+.queue-entry{display:flex;align-items:center;min-height:48px;gap:3px;border-bottom:1px solid var(--line);color:var(--text)}
+.queue-entry button,.drag-grip{width:32px;min-height:40px;flex:none;color:var(--teal);background:transparent;border:0;font-size:17px}
+.queue-entry button:disabled{opacity:.32}
+.queue-caption{flex:1;min-width:0}.queue-caption b,.queue-caption small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.queue-caption small{color:var(--muted)}
+.drag-grip{touch-action:none;cursor:grab;display:grid;place-items:center;user-select:none;font-size:24px}
+.queue-entry.held{background:color-mix(in srgb,var(--teal) 18%,var(--panel))}
+.queue-entry.insert-before{box-shadow:inset 0 3px var(--teal)}.queue-entry.insert-after{box-shadow:inset 0 -3px var(--teal)}
+@media(max-width:470px){.sa-player-v096 .player-transport{grid-template-columns:1fr auto 1fr!important}.queue-entry button,.drag-grip{width:29px}.topbar .brand-area{min-width:0}}
+@media(max-height:500px){#modalShade.queue-dialog .modal-head,#modalShade.queue-dialog .modal-footer{padding-block:4px}}
+
+.topbar .top-search{position:relative;overflow:visible}
+#searchSuggestions{position:absolute;top:calc(100% + 4px);left:0;min-width:min(260px,65vw);width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:4px}
+#searchSuggestions[hidden]{display:none}
+#searchSuggestions button{display:block;width:100%;background:transparent;color:var(--text);border:0;padding:10px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#searchSuggestions button:is(:focus-visible,:hover){background:var(--panel2)}
+body .modal,body .speed-panel{background:var(--panel);color:var(--text);border-color:var(--line2)}
+body .sa-context-menu{background:linear-gradient(145deg,color-mix(in srgb,var(--teal) 9%,var(--panel)),var(--panel))}
+body .table-scroll,body .song-table{scroll-padding-block:8px}
+@media (max-width:470px){body .song-row .table-actions button[data-action=add],body .song-row .table-actions button[data-action=queue-add]{display:none!important}body .song-row .table-actions button[data-action=row-menu]{min-width:40px!important;min-height:40px!important}}

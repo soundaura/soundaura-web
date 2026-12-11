@@ -11,7 +11,9 @@ function sa_config(): array {
     if ($cfg !== null) return $cfg;
     $path = sa_config_path();
     if (!is_file($path)) throw new RuntimeException('NOT_CONFIGURED');
-    $cfg = require $path;
+    // A BOM in a hosting-generated config must not precede session headers or JSON.
+    ob_start();
+    try { $cfg = require $path; } finally { ob_end_clean(); }
     foreach (['db_host','db_port','db_name','db_user','db_pass','site_url'] as $key) {
         if (!isset($cfg[$key]) || !is_string($cfg[$key])) throw new RuntimeException('BAD_CONFIGURATION');
     }

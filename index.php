@@ -24,7 +24,7 @@ if($configured){
   }
   error_log('SoundAura page bootstrap: '.$accountIssue);$configured=false;$user=null;$state=null;}
 }
-$boot=['accountIssue'=>$accountIssue,'configured'=>$configured,'user'=>$user?sa_public_user($user):null,'revision'=>$revision,'state'=>$state,'csrf'=>sa_csrf(),'registrationMode'=>($configured && !empty(sa_config()['allow_registration']))?'open':'owner'];
+$boot=['accountIssue'=>$accountIssue,'configured'=>$configured,'user'=>$user?sa_public_user($user):null,'revision'=>$revision,'state'=>$state,'csrf'=>sa_csrf(),'registrationMode'=>$configured?'open':'unavailable'];
 $scheme=(!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS']!=='off') ? 'https' : 'http';
 $host=$_SERVER['HTTP_HOST'] ?? 'localhost';
 $baseUrl=$scheme.'://'.$host;
@@ -91,10 +91,10 @@ $html=preg_replace('/<title>.*?<\/title>/is',$metaTags,$html,1);
 
 $script='<script>window.SOUNDAURA_BOOTSTRAP='.json_encode($boot,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE).';window.SOUNDAURA_PUBLISHED_OVERRIDES='.json_encode($overrides,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE).';window.SOUNDAURA_SHARED_SONG_ID='.json_encode($shareSongId,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE).';</script>';
 $html=preg_replace_callback('/<script src="data\/catalog\.js(?:\?[^"]*)?"><\/script>/', static fn($m) => $script.$m[0], $html, 1);
-$html=str_replace('<script src="js/app.js?v=180-nazariya"></script>','<script src="js/app.js?v=301-listening"></script><script src="js/account.js?v=182-signin"></script>',$html);
+$html=str_replace('<script src="js/app.js?v=190"></script>','<script src="js/app.js?v=190"></script><script src="js/account.js?v=190"></script>',$html);
 
 $html=str_replace('<script src="data/media_sources.js">',fm_page_data($user).'<script src="js/farmaish-catalog.js?v=201"></script><script src="data/media_sources.js">',$html);
-$html=str_replace('</body>','<script src="js/farmaish.js?v=201"></script><script src="js/practice-loop.js?v=301"></script></body>',$html);
+$html=str_replace('</body>','<script src="js/farmaish.js?v=190"></script><script src="js/practice-loop.js?v=301"></script></body>',$html);
 $html=str_replace('</head>','<link rel="stylesheet" href="css/farmaish.css?v=201"></head>',$html);
 $html=str_replace('<div class="side-label with-action">MY PLAYLISTS','<button type="button" class="side-link" id="fmOpen">♫ &nbsp; Farmaish <span id="fmBadge" class="side-count"></span></button><div class="side-label with-action">MY PLAYLISTS',$html);
 

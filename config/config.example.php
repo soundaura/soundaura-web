@@ -6,6 +6,6 @@ return [
     'db_name' => 'soundaura',
     'db_user' => 'soundaura_user',
     'db_pass' => 'SET_A_UNIQUE_PASSWORD',
-    'allow_registration' => false,  // switch on only when ready to accept registrations
+    'github_read_token' => '', // Optional read-only access to private music volumes.
     'site_url' => 'http://localhost:8000', // update to https://soundaura.online on Hostinger
 ];

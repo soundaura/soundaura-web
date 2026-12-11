@@ -18,23 +18,25 @@
   <link rel="manifest" href="manifest.webmanifest?v=170" />
   <link rel="apple-touch-startup-image" href="assets/brand/soundaura-splash-screen.webp?v=170" />
   <meta name="description" content="SoundAura — a place to listen. Your personal music universe." />
-  <meta name="soundaura-build" content="v18.0" /><title>SoundAura — More than a player. A place to listen.</title>
+  <meta name="soundaura-build" content="v19.0" /><title>SoundAura — More than a player. A place to listen.</title>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32x32.png?v=170" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16x16.png?v=170" />
   <link rel="shortcut icon" href="assets/brand/soundaura-icon.ico?v=170" />
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png?v=170" />
   <link rel="stylesheet" href="css/app.css?v=170" />
-  <script src="js/nazariya.js?v=180"></script>
+  <script src="js/nazariya.js?v=190"></script>
   <link rel="stylesheet" href="css/nazariya.css?v=180" />
+<link rel="stylesheet" href="css/listening.css?v=19">
 </head>
 <body data-theme="dark">
+  <div id="launchArt" aria-hidden="true"><img src="assets/brand/soundaura-share-portrait.webp" alt="" fetchpriority="high"></div>
   <header class="topbar">
     <div class="brand-area">
       <button class="icon-btn desktop-menu" data-action="toggle-sidebar" title="Show / hide library" aria-label="Show or hide library"><span data-i="menu"></span></button>
       <button class="icon-btn mobile-menu" data-action="sidebar" aria-label="Toggle sidebar"><span data-i="menu"></span></button>
-      <a class="brand" href="index.php" aria-label="SoundAura home"><img class="sa-brand-icon" src="assets/brand/soundaura-pwa-192.png?v=170" alt="" draggable="false" /><span class="sa-brand-name">SoundAura</span></a>
+      <a class="brand" href="index.php" aria-label="SoundAura home"><img class="listening-wordmark" src="assets/brand/soundaura-wordmark.webp" width="144" height="48" alt="SoundAura"></a>
     </div>
-    <label class="top-search"><span data-i="search"></span><input id="search" placeholder="Search songs, artists, genres, moods..." autocomplete="off" aria-label="Search songs" /><kbd>Ctrl K</kbd><button class="clear-search" id="clearSearch" title="Clear search" aria-label="Clear search">×</button></label>
+    <div class="top-search"><span data-i="search"></span><input id="search" placeholder="Search songs, artists, genres, moods..." autocomplete="off" aria-label="Search songs" /><kbd>Ctrl K</kbd><button class="clear-search" id="clearSearch" title="Clear search" aria-label="Clear search">×</button><div id="searchSuggestions" role="group" aria-label="Suggested songs" hidden></div></div>
     <nav class="top-nav" aria-label="Main navigation">
       <button class="nav-pill active" data-view="all"><span data-i="compass"></span>Explore</button>
       <button class="nav-pill" data-view="moods"><span data-i="leaf"></span>Moods</button>
@@ -54,7 +56,7 @@
         <button class="side-link" data-view="history"><span data-i="history"></span>History</button>
         <button class="side-link" data-view="playlists"><span data-i="list"></span>My Playlists</button>
         <div class="side-separator"></div>
-        <div class="side-label with-action">MY PLAYLISTS <button class="little-add" data-action="new-playlist" title="Create playlist" aria-label="Create playlist"><span data-i="plus"></span></button></div>
+        <div class="side-label with-action">MY PLAYLISTS</div>
         <div id="sidebarPlaylists" class="playlist-links"></div>
         <button class="button btn-primary btn-full new-list" data-action="new-playlist"><span data-i="plus"></span>Create Playlist</button>
         <button class="side-link soft" data-action="import"><span data-i="import"></span>Import Playlist</button>
@@ -63,9 +65,10 @@
         <button class="side-link" data-action="settings"><span data-i="sliders"></span> Customize SoundAura <span class="side-count">⚙</span></button>
         <button class="side-link" data-action="theme"><span data-i="palette"></span>Theme: <span id="themeName">Dark</span> <span class="side-count"><span data-i="chevron-right"></span></span></button>
         <button class="side-link" data-action="resume"><span data-i="clock"></span>Smart Resume <span id="resumeSwitch" class="switch on"></span></button>
+        <button class="side-link" data-action="about">About SoundAura</button>
         <a class="side-link admin-link" data-owner-only hidden href="studio.php" target="_blank" rel="noopener noreferrer"><span data-i="settings"></span>SoundAura Studio <span class="side-count">↗</span></a>
       </div>
-      <div class="sidebar-footer"><span class="tiny-dot"></span> SoundAura <span class="side-sub">v18.0</span></div>
+      <div class="sidebar-footer"><span class="tiny-dot"></span> SoundAura <span class="side-sub">v19.0</span></div>
     </aside>
 
     <main class="main-content" id="mainContent">
@@ -121,7 +124,7 @@
     <aside class="inspector" id="inspector"><div class="queue-card panel" data-card="queue"><button class="card-collapse" data-action="collapse-card" data-card="queue" aria-label="Collapse queue" title="Collapse queue"><span data-i="chevron-down"></span></button><div class="right-tabs"><button class="right-tab active" data-action="queue-tab" aria-pressed="true"><span data-i="list"></span> Queue <span id="queueCount">0</span></button><button class="right-tab" data-action="now-tab" aria-pressed="false"><span data-i="music"></span>Now Playing</button></div><div id="queueNowSummary" class="queue-now-summary" hidden></div><div class="queue-list" id="queueRows"><p class="empty-hint">Your queue will appear here.</p></div><button class="view-queue" data-action="queue-full">View full queue <span data-i="arrow-right"></span></button></div>
       <div class="now-card panel" data-card="now"><button class="card-collapse" data-action="collapse-card" data-card="now" aria-label="Collapse now playing" title="Collapse now playing"><span data-i="chevron-down"></span></button><div class="right-title"><span data-i="audio"></span>Now Playing</div><div class="now-main"><img id="sideCover" src="assets/brand/default-cover.webp?v=170" alt="Album art"/><div><strong id="sideTitle">Nothing playing</strong><p id="sideArtist">Choose a song to begin</p><div class="now-actions"><button data-action="favorite-current" title="Favorite" class="icon-btn"><span data-i="heart"></span></button><button data-action="add-current" title="Add to playlist" class="icon-btn"><span data-i="plus"></span></button><button data-action="share-current" title="Share this song" class="icon-btn"><span data-i="share"></span></button><button data-action="song-menu" class="icon-btn" title="More"><span data-i="more"></span></button></div></div></div>
       <div class="inside-sep"></div><div class="small-section-title"><span data-i="layers"></span> Song Versions</div><div id="versionButtons" class="version-buttons"><span class="muted-small">Select a song to find related versions.</span></div>
-      <div class="inside-sep"></div><div class="small-section-title"><span data-i="heart"></span>You May Also Like</div><div id="suggestedRows" class="suggested-list"></div></div>
+      <div class="inside-sep"></div><div class="small-section-title"><span data-i="heart"></span>You May Also Like<button class="icon-btn" data-action="suggest-refresh" title="Refresh recommendations" aria-label="Refresh recommendations">↻</button></div><div id="suggestedRows" class="suggested-list"></div></div>
     </aside>
     <div class="panel-sash sash-left" id="leftSash" role="separator" aria-label="Resize library panel" title="Drag to resize library"></div><div class="panel-sash sash-right" id="rightSash" role="separator" aria-label="Resize queue panel" title="Drag to resize queue"></div>
   </div>
@@ -132,7 +135,7 @@
       <div class="player-track-text"><b id="playerTitle">The music is waiting...</b><small id="playerArtist">Choose a song from your library</small></div>
       <div class="sa-player-track-actions">
         <button class="icon-btn" data-action="favorite-current" title="Favorite song" aria-label="Favorite song"><span data-i="heart"></span></button>
-        <button class="icon-btn" data-action="add-current" title="Add to playlist" aria-label="Add to playlist"><span data-i="list-plus"></span></button>
+        <button class="icon-btn" data-action="queue-current" title="Add to queue" aria-label="Add to queue"><span data-i="list-plus"></span></button>
         <button class="icon-btn" data-action="share-current" title="Share song" aria-label="Share song"><span data-i="share"></span></button>
       </div>
     </div>
@@ -152,7 +155,7 @@
         <button class="icon-btn" data-action="next" title="Next" aria-label="Next song"><span data-i="next"></span></button>
       </div>
       <div class="sa-transport-wing sa-transport-right">
-        <button class="icon-btn sa-player-queue" data-action="queue-panel" title="Queue panel" aria-label="Open queue panel"><span data-i="list"></span></button>
+        <button class="icon-btn sa-player-queue" data-action="queue-panel" title="Show queue" aria-label="Show queue" aria-controls="modalShade" aria-expanded="false"><span data-i="list"></span></button>
         <div class="speed-control"><button id="speedBtn" class="speed-btn" data-action="speed" aria-expanded="false" aria-controls="speedPanel" title="Playback speed">1.00×</button>
           <div class="speed-panel" id="speedPanel" aria-hidden="true"><div class="speed-title"><strong>Playback speed</strong><button class="speed-close" data-action="speed-close" aria-label="Close speed control">×</button></div><div class="speed-value" id="speedValue">1.00×</div><input type="range" id="speedSlider" min="0.5" max="2" value="1" step="0.05" aria-label="Playback speed from half to double"/><div class="speed-ticks"><span>0.50×</span><span>1.00×</span><span>2.00×</span></div><div class="speed-presets"><button data-action="speed-preset" data-speed="0.95">0.95×</button><button data-action="speed-preset" data-speed="1">1.00×</button><button data-action="speed-preset" data-speed="1.05">1.05×</button><button data-action="speed-preset" data-speed="1.10">1.10×</button><button data-action="speed-preset" data-speed="1.25">1.25×</button></div></div>
         </div>
@@ -170,6 +173,6 @@
   <input type="file" id="importPicker" hidden accept=".json,application/json" />
   <audio id="audio" preload="metadata"></audio>
   <script src="data/catalog.js?v=171-artwork"></script><script src="data/media_sources.js"></script>
-  <script src="data/intelligence_catalog-v081.js"></script><script src="js/intelligence_engine-v081.js"></script><script src="js/app.js?v=180-nazariya"></script>
+  <script src="data/intelligence_catalog-v081.js"></script><script src="js/intelligence_engine-v081.js"></script><script src="js/download.js?v=19"></script><script src="js/app.js?v=190"></script>
 </body>
 </html>
