@@ -40,6 +40,7 @@
    const anchor=byId.get(context.anchorId);
    const artistAffinity=new Map();for(const id of [...favorites,...history.slice(0,25)]){let a=norm(byId.get(id)?.artist);if(a)artistAffinity.set(a,(artistAffinity.get(a)||0)+1)}
    const today=context.dateKey||new Date().toISOString().slice(0,10),refresh=Number(context.refresh)||0,requested=Math.max(1,Math.min(60,Number(context.limit)||15));
+   const older = new Set(history.slice(22));
    const ranked=[];
    for(const t of catalog){
      if(!t||!t.id||t.id===context.excludeId)continue;
@@ -60,7 +61,8 @@
      }
      if(mode==='Rediscover'){
        score+=plays===0?28:plays<3?20:plays<8?8:-13;
-       if(plays<3)reasons.push('Rarely played');
+       if(older.has(t.id)){score+=32;reasons.unshift('Further back in your history');}
+       else if(plays<3)reasons.push('Rarely played');
      }else if(mode==='Surprise'){
        score+=plays===0?32:plays<3?20:plays>12?-20:0;
        if(plays<3)reasons.push('Fresh discovery');
@@ -73,8 +75,10 @@
      if(t.id===context.currentId)score-=80;
      // Tiny time-of-day bias, never assumes feelings or a user's mental state.
      const hour=Number.isInteger(context.hour)?context.hour:null;
-     if(hour!==null && mode==='For You'&& hour>=20 && (tset.has('Sukoon')||tset.has('Late Night')))score+=6;
-     if(hour!==null && mode==='For You'&& hour<10 && tset.has('Uplifting'))score+=6;
+     if(hour!==null && mode==='For You'){
+       const moods = hour<5 || hour>=21 ? ['Late Night','Sukoon'] : hour<12 ? ['Uplifting','Dreamy'] : hour<17 ? ['Energetic','Focus'] : ['Mehfil','Reflective'];
+       if(moods.some(tag=>tset.has(tag)))score+=7;
+     }
      // Don't let provisional unknown tracks swamp curated contextual mixes.
      if(tset.size===0&&mode==='For You')score-=4;
      const label=reasons.length?Array.from(new Set(reasons)).slice(0,3).join(' · '):(mode==='Surprise'?'Unexpected library pick':mode==='Rediscover'?'A forgotten corner':'A little variety');
