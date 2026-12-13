@@ -11,25 +11,25 @@
   "theme_color": "#071522",
   "icons": [
     {
-      "src": "/assets/brand/app-icon-192-191.png",
+      "src": "/assets/brand/app-icon-192-202.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/brand/app-maskable-192-191.png",
+      "src": "/assets/brand/app-maskable-192-202.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/assets/brand/app-icon-512-191.png",
+      "src": "/assets/brand/app-icon-512-202.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/brand/app-maskable-512-191.png",
+      "src": "/assets/brand/app-maskable-512-202.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

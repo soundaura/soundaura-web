@@ -15,18 +15,19 @@
   <meta property="twitter:title" content="SoundAura — More than a player. A place to listen." />
   <meta property="twitter:description" content="A calm, cinematic place to listen to your music." />
   <meta property="twitter:image" content="assets/brand/soundaura-share-card.jpg" />
-  <link rel="manifest" href="manifest.webmanifest?v=191" />
+  <link rel="manifest" href="manifest.webmanifest?v=202" />
   <link rel="apple-touch-startup-image" href="assets/brand/soundaura-splash-screen.webp?v=170" />
   <meta name="description" content="SoundAura — a place to listen. Your personal music universe." />
   <meta name="soundaura-build" content="v19.1" /><title>SoundAura — More than a player. A place to listen.</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32x32.png?v=170" />
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16x16.png?v=170" />
-  <link rel="shortcut icon" href="assets/brand/soundaura-icon.ico?v=170" />
-  <link rel="apple-touch-icon" href="assets/brand/app-icon-192-191.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32-202.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16-202.png" />
+  <link rel="shortcut icon" href="assets/brand/favicon-202.ico" />
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-202.png" />
   <link rel="stylesheet" href="css/app.css?v=170" />
-  <script src="js/nazariya.js?v=190"></script>
-  <link rel="stylesheet" href="css/nazariya.css?v=180" />
+  <script src="js/nazariya.js?v=202"></script>
+  <link rel="stylesheet" href="css/nazariya.css?v=202" />
 <link rel="stylesheet" href="css/listening.css?v=191">
+<link rel="stylesheet" href="css/mehfil.css?v=202">
 </head>
 <body data-theme="dark">
   <div id="launchArt" aria-hidden="true"><picture><source media="(orientation: portrait)" srcset="assets/brand/soundaura-share-portrait.webp"><img src="assets/brand/soundaura-share-card.jpg" alt="" fetchpriority="high"></picture></div>
@@ -34,7 +35,7 @@
     <div class="brand-area">
       <button class="icon-btn desktop-menu" data-action="toggle-sidebar" title="Show / hide library" aria-label="Show or hide library"><span data-i="menu"></span></button>
       <button class="icon-btn mobile-menu" data-action="sidebar" aria-label="Toggle sidebar"><span data-i="menu"></span></button>
-      <a class="brand" href="index.php" aria-label="SoundAura home"><picture class="brand-lockup"><source media="(max-width: 750px), (max-height: 600px) and (orientation: landscape) and (pointer: coarse)" srcset="assets/brand/header-logo-191.webp"><img class="listening-wordmark" src="assets/brand/header-wordmark-191.webp" width="1988" height="500" alt="SoundAura"></picture></a>
+      <a class="brand" href="index.php" aria-label="SoundAura home"><picture class="brand-lockup"><source media="(max-width: 750px), (max-height: 600px) and (orientation: landscape) and (pointer: coarse)" srcset="assets/brand/symbol-202.webp"><img class="listening-wordmark" src="assets/brand/wordmark-202.webp" width="1024" height="256" alt="SoundAura"></picture></a>
     </div>
     <div class="top-search"><span data-i="search"></span><input id="search" placeholder="Search songs, artists, genres, moods..." autocomplete="off" aria-label="Search songs" /><kbd>Ctrl K</kbd><button class="clear-search" id="clearSearch" title="Clear search" aria-label="Clear search">×</button><div id="searchSuggestions" role="group" aria-label="Suggested songs" hidden></div></div>
     <nav class="top-nav" aria-label="Main navigation">
@@ -73,6 +74,12 @@
 
     <main class="main-content" id="mainContent">
       <div class="content-width">
+<section id="mehfilHome" aria-label="Mehfil">
+ <div class="mf-head"><h1>Mehfil</h1><button data-action="immersive"><span data-i="headphones"></span> Ehsaas</button></div>
+ <div class="mf-tabs"><button id="mfHome" aria-pressed="true">For you</button><button id="mfArtists" aria-pressed="false">Artists</button><button data-view="favorites">Favourites</button><button data-view="playlists">Playlists</button><button data-action="ctx-explore">All songs</button></div>
+ <div class="mf-head"><h2 id="mfTitle">For you</h2><button id="mfNext">More →</button></div>
+ <div id="mfShelf"></div>
+</section>
         <div class="module-wrap" data-module="hero"><div class="module-toolbar"><span><span data-i="sparkles"></span> Welcome & Highlights</span><button class="module-toggle" data-action="toggle-section" data-section="hero" aria-expanded="true"><span data-i="chevron-down"></span><span class="module-toggle-label">Collapse</span></button></div>
         <section class="feature-grid" aria-label="Featured music">
           <div class="hero panel">
@@ -135,6 +142,7 @@
       <div class="player-track-text"><b id="playerTitle">The music is waiting...</b><small id="playerArtist">Choose a song from your library</small></div>
       <div class="sa-player-track-actions">
         <button class="icon-btn" data-action="favorite-current" title="Favorite song" aria-label="Favorite song"><span data-i="heart"></span></button>
+        <button class="icon-btn" data-action="immersive" title="Open Ehsaas" aria-label="Open Ehsaas immersive player"><span data-i="maximize"></span></button>
         <button class="icon-btn" data-action="queue-current" title="Add to queue" aria-label="Add to queue"><span data-i="list-plus"></span></button>
         <button class="icon-btn" data-action="share-current" title="Share song" aria-label="Share song"><span data-i="share"></span></button>
       </div>
@@ -166,7 +174,8 @@
 
   <div id="drawerBackdrop" class="drawer-backdrop" data-action="close-drawers"></div>
   <div class="modal-shade" id="modalShade" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle">SoundAura</h2><button class="icon-btn" data-action="close-modal" aria-label="Close dialog"><span data-i="x"></span></button></div><div class="modal-body" id="modalBody"></div><div class="modal-footer" id="modalFooter"></div></div></div>
-  <div class="immersive" id="immersive" aria-hidden="true"><div class="imm-back"></div><button class="imm-close icon-btn" data-action="immersive" aria-label="Close immersive"><span data-i="x"></span></button><div class="imm-content"><span class="eyebrow">SOUNDAURA · IMMERSIVE LISTENING</span><img id="immCover" src="assets/brand/default-cover.webp?v=170" alt="Album art"/><h1 id="immTitle">SoundAura</h1><p id="immArtist">A place to listen.</p><canvas id="visualizer" width="680" height="100"></canvas><div class="imm-controls"><button class="icon-btn" data-action="previous"><span data-i="prev"></span></button><button class="play-main" data-action="playpause"><span data-i="play"></span></button><button class="icon-btn" data-action="next"><span data-i="next"></span></button></div></div></div>
+  <div class="immersive" id="immersive" aria-hidden="true"><div class="imm-back"></div><button class="imm-close icon-btn" data-action="immersive" aria-label="Close immersive"><span data-i="x"></span></button><div class="imm-content"><span class="eyebrow">EHSAAS &nbsp; / &nbsp; NOW PLAYING</span><img id="immCover" src="assets/brand/default-cover.webp?v=170" alt="Album art"/><h1 id="immTitle">SoundAura</h1><p id="immArtist">A place to listen.</p><canvas id="visualizer" width="680" height="100"></canvas><div class="eh-time"><span id="ehNow">0:00</span><input id="ehSeek" type="range" min="0" max="1000" value="0" aria-label="Seek in Ehsaas"><span id="ehTotal">0:00</span></div><div class="imm-controls"><button class="icon-btn" data-action="seek-back" aria-label="Back 10 seconds">−10</button><button class="icon-btn" data-action="previous" aria-label="Previous"><span data-i="prev"></span></button><button class="play-main" data-action="playpause" aria-label="Play or pause"><span data-i="play"></span></button><button class="icon-btn" data-action="next" aria-label="Next"><span data-i="next"></span></button><button class="icon-btn" data-action="seek-forward" aria-label="Forward 10 seconds">+10</button></div>
+<div class="eh-tools"><button data-action="favorite-current" aria-label="Toggle favourite"><span data-i="heart"></span></button><button data-action="share-current" aria-label="Share track"><span data-i="share"></span></button><button data-action="cycle-mode" id="ehMode">Off</button><button data-action="queue-panel"><span data-i="list"></span> Queue</button></div></div></div>
   <div class="toast-container" id="toasts" aria-live="polite"></div>
   <input type="file" id="folderPicker" webkitdirectory directory multiple hidden accept="audio/mpeg,.mp3" />
   <input type="file" id="filesPicker" multiple hidden accept="audio/mpeg,.mp3" />
@@ -174,5 +183,6 @@
   <audio id="audio" preload="metadata"></audio>
   <script src="data/catalog.js?v=171-artwork"></script><script src="data/media_sources.js"></script>
   <script src="data/intelligence_catalog-v081.js"></script><script src="js/intelligence_engine-v081.js"></script><script src="js/download.js?v=19"></script><script src="js/app.js?v=191"></script>
+<script src="js/mehfil.js?v=202"></script>
 </body>
 </html>

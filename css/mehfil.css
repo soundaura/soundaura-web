@@ -1,0 +1,95 @@
+#mehfilHome{display:none}
+html[data-nazariya=mehfil] body{--naz-radius:16px;--naz-control:22px;--naz-cover:12px;--naz-ink:#061827;--naz-hero-accent:#74eafa}
+html[data-nazariya=mehfil] body:not([data-theme=light]){--bg:#071826;--panel:#0c2132;--panel2:#103046;--glass:#0b2234;--teal:#5ee2eb;--line:#ffffff15;--line2:#27617a;--sub:#afc8d7;--text:#eef8ff}
+html[data-nazariya=mehfil] #mehfilHome{display:block;padding:10px 0 20px;min-width:0}
+html[data-nazariya=mehfil] .content-width{display:flex;flex-direction:column;padding:0 clamp(3px,1.7vw,30px)}
+html[data-nazariya=mehfil] .content-width>*{min-width:0;flex-shrink:0}
+html[data-nazariya=mehfil] [data-module=discover]{order:-1}
+html[data-nazariya=mehfil] #mehfilHome{order:-2}
+html[data-nazariya=mehfil] body .song-person .album-sm{border-radius:12px}
+html[data-nazariya=mehfil] body .song-text b{font-family:inherit}
+@media(min-width:1051px){
+ html[data-nazariya=mehfil] body.mf-wide .app-layout{grid-template-columns:minmax(0,1fr)!important}
+ body.mf-wide .app-layout>.sidebar,body.mf-wide .app-layout>.inspector,body.mf-wide .app-layout>.panel-sash{display:none!important}
+ body.mf-wide .app-layout #mainContent{grid-column:1!important}
+}
+.mf-head,.mf-tabs,.eh-tools,.eh-time{display:flex;align-items:center;gap:10px}
+.mf-head{justify-content:space-between;margin:9px 0 16px}
+.mf-head h1,.mf-head h2{margin:0;letter-spacing:-.03em;font-size:clamp(23px,2.2vw,34px);overflow-wrap:anywhere}
+.mf-head h2{font-size:clamp(18px,1.55vw,24px)}
+.mf-tabs{overflow:auto;scrollbar-width:none;padding:3px 1px;margin-bottom:20px}
+#mehfilHome button,.eh-tools button{border:0;background:transparent;color:inherit;cursor:pointer;font-family:inherit}
+#mehfilHome .mf-tabs button,#mehfilHome .mf-head button,.eh-tools button{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border:1px solid var(--line2);border-radius:32px;font-size:14px;white-space:nowrap}
+#mehfilHome .mf-tabs [aria-pressed=true],#mehfilHome .mf-head button{color:var(--teal);background:#39d4ee10}
+#mehfilHome #mfNext{background:none;border:none;padding-right:0}
+#mehfilHome #mfNext[hidden]{display:none}
+#mfShelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.6vw,24px)}
+#mfShelf button{display:block;min-width:0;padding:0;text-align:left}
+#mfShelf img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:var(--panel);border-radius:15px;margin-bottom:10px}
+#mfShelf b,#mfShelf small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(14px,1.1vw,17px)}
+#mfShelf small{font-size:13px;color:var(--sub);margin-top:4px}
+#mfShelf button:hover b,#mehfilHome .mf-tabs button:hover{color:var(--teal)}
+#mfShelf button:hover img{filter:brightness(1.12)}
+@media(max-width:650px){
+ #mfShelf{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}
+ #mfShelf img{border-radius:10px;margin-bottom:6px}
+ #mfShelf b{font-size:13px}#mfShelf small{font-size:11px}
+ #mehfilHome .mf-tabs button,#mehfilHome .mf-head button{padding:8px 11px;font-size:13px}
+ .mf-tabs{gap:6px;margin-bottom:12px}
+ html[data-nazariya=mehfil] body .song-table{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#immersive{background:#04121f;color:white;overflow:auto;padding:56px 0 max(24px,env(safe-area-inset-bottom));align-items:safe center}
+#immersive .imm-back{inset:0;opacity:1;filter:none;background:linear-gradient(#041528a3,#04111ff7),url('../assets/brand/evening-hero.webp') center/cover}
+#immersive .imm-close{right:16px;top:max(12px,env(safe-area-inset-top));color:#fff}
+#immersive .imm-content{display:grid;width:min(1120px,90vw);grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:7%;text-align:left;align-items:center}
+#immersive #immCover{grid-column:1;grid-row:1/9;width:min(100%,62vh);height:auto;aspect-ratio:1;object-fit:cover;margin:0;justify-self:center;border:0;border-radius:5%}
+#immersive .imm-content>:not(img){grid-column:2;min-width:0}
+#immersive .eyebrow{color:#a4e5f1;letter-spacing:.18em;font-size:11px}
+#immersive h1{font:normal clamp(28px,3.6vw,58px)/1.1 Georgia,serif;color:white;letter-spacing:-.03em;margin:12px 0;overflow-wrap:anywhere}
+#immersive p{margin:0;color:#bdd1df;overflow-wrap:anywhere}
+#immersive #visualizer{width:100%;height:40px;margin:12px 0;opacity:.6}
+.eh-time{font-size:12px;color:#bed5e4;font-variant-numeric:tabular-nums}
+#ehSeek{flex:1;min-width:0;accent-color:#69e3ef}
+#immersive .imm-controls{justify-content:space-evenly;gap:3px;margin:20px 0}
+#immersive .icon-btn,#immersive .eh-tools button{color:white;min-width:35px}
+#immersive .eh-tools{justify-content:space-between;gap:4px;flex-wrap:wrap}
+#immersive .eh-tools button{border-color:#ffffff35;padding:9px 12px}
+#immersive .eh-tools button.active{color:#6fe7f4}
+#immersive .play-main{border-radius:50%;background:#60dfee;color:#061b29;width:60px;height:60px}
+@media(max-width:760px) and (orientation:portrait){
+ #immersive .imm-content{display:flex;max-width:440px;width:86vw;align-items:stretch}
+ #immersive #immCover{width:min(100%,39vh);align-self:center;margin-bottom:26px}
+ #immersive h1{font-size:clamp(26px,7vw,36px)}
+ #immersive #visualizer{height:22px}
+ #immersive .imm-controls{margin:13px 0}
+ #immersive .eh-tools button{padding:8px 10px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #immersive{padding:28px 0 8px}
+ #immersive .imm-content{grid-template-columns:35% 60%;column-gap:5%;width:88vw}
+ #immersive #visualizer{height:8px;margin:5px 0}
+ #immersive .imm-controls{margin:5px 0}
+ #immersive h1{font-size:22px;margin:6px 0}
+ #immersive .eh-tools button{padding:5px 8px}
+}
+#immersive,#immersive .imm-back{top:0;left:0;right:0;bottom:0}
+#immersive .imm-content{min-width:0;grid-template-rows:repeat(7,auto)}
+#immersive .imm-content #immCover{grid-row:1/8}
+#immersive .imm-content .eh-time{align-self:center}
+#immersive .imm-content .eh-time input{min-height:18px}
+@supports not (height:100dvh){.app-layout{height:calc(100vh - var(--top) - var(--bottom))!important}}
+@supports not (aspect-ratio:1){
+ #mfShelf img{height:16vw}
+ @media(max-width:650px){#mfShelf img{height:27vw}}
+}
+/* The existing transport has z-index 40. Queue and artwork dialogs stay above Ehsaas. */
+#immersive{z-index:41}
+#modalShade{z-index:45}
+#immersive .eh-time{width:100%;align-self:stretch}
+#immersive .eh-time span{padding:0 5px}
+#immersive #ehSeek{width:0}
+.mf-tabs::-webkit-scrollbar{display:none}
+#mfShelf .mf-missing{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:13px;margin-bottom:10px;background:linear-gradient(135deg,hsl(var(--tone),47%,32%),#091926);color:#e7fbff;font:clamp(30px,5vw,72px) Georgia,serif}
+@supports not (aspect-ratio:1){#mfShelf .mf-missing{height:16vw}@media(max-width:650px){#mfShelf .mf-missing{height:27vw}}}
+@media(min-width:751px){.topbar .brand-area .brand{min-width:max-content}.topbar .brand-area{min-width:max-content!important;margin-right:8px}}
+@media(max-width:760px) and (orientation:portrait){#immersive .imm-content #immCover{order:-1}}
