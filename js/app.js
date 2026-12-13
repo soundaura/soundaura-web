@@ -42,7 +42,7 @@ const families=new Map();for(const x of songs)if(x.familyId){if(!families.has(x.
 
 const DEFAULT='assets/brand/default-cover.webp';
 const KEY='soundaura-preview-v1';
-const nazariya=window.SoundAuraNazariya||null;
+
 const $ = (id)=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icons={
@@ -172,7 +172,7 @@ function setInspectorTab(tab){
  host.querySelector('[data-action="queue-tab"]')?.setAttribute('aria-pressed',String(!isNow));
  host.querySelector('[data-action="now-tab"]')?.setAttribute('aria-pressed',String(isNow));
  $('queueNowSummary').hidden=!isNow;renderNowSummary();
- if(saInspectorTabInitialized&&mobileMode()&&!host.classList.contains('open'))togglePanel('right');
+ if(saInspectorTabInitialized&&!host.classList.contains('open'))togglePanel('right');
  saInspectorTabInitialized=true;
 }
 function renderNowSummary(){
@@ -412,18 +412,18 @@ async function downloadAuthorised(id){
 function showDetails(id){const s=byId.get(id);if(!s)return;showModal('Song Details',`<div style="display:flex;gap:14px;align-items:center"><img ${imgAttr(s)} style="width:76px;height:76px;object-fit:cover;border-radius:12px"/><div><b style="color:var(--text)">${esc(s.title)}</b><div>${esc(s.artist)}</div><div>${esc(s.version)} · ${fmt(s.duration)}</div></div></div><div class="hint-box"><b>Genre:</b> ${esc(s.genre)} &nbsp; <b>Mood:</b> ${esc(s.mood)}<br/><b>Volume:</b> ${esc(s.volume)}<br/><b>Suggested family:</b> ${esc(s.familyId||'Not identified')}<br/><b>Review:</b> ${esc(s.metadataReview||'Unreviewed')}<br/><b>Filename:</b> ${esc(s.file)}<br/><b>Source:</b> ${esc(s.hostedAudio?'Hostinger · Owner Studio':window.SOUNDAURA_MEDIA?.resolve(s)?'Public GitHub URL mapped (availability unverified; local file preferred)':'Local audio')}.</div><p class="muted-small">${esc(getKundali(s)?.mahaul||'Recording mood is awaiting review.')}</p><p class="muted-small">${getKundali(s)?.workAlbum?'Underlying work: '+esc(getKundali(s).workAlbum)+' · '+esc(getKundali(s).workYear||'')+' · '+esc(getKundali(s).workArtist||''):'Work-level release not researched yet.'}</p>${getKundali(s)?.evidenceUrl?'<p><a target="_blank" rel="noopener noreferrer" href="'+esc(getKundali(s).evidenceUrl)+'">View release reference</a> · Not a verified match to this local MP3.</p>':''}`,`<button class="button btn-primary" data-action="play-song" data-id="${id}">${icon('play')} Play song</button><button class="button btn-outline" data-action="artwork" data-id="${id}">${icon('maximize')} Artwork</button><button class="button btn-outline" data-action="download-authorized" data-id="${id}">${icon('download')} Download</button><button class="button btn-outline" data-action="share-song" data-id="${id}">${icon('share')} Share</button><button class="button btn-outline" data-action="queue-next" data-id="${id}">Play Next</button><button class="button btn-outline" data-action="queue-add" data-id="${id}">Add to Queue</button><button class="button btn-primary" data-action="add" data-id="${id}">Add to Playlist</button>`)}
 
 function absoluteUrl(path=''){const origin=window.location.origin;const base=(origin&&origin!=='null'&&/^https?:/i.test(origin)?origin:'https://soundaura.online').replace(/\/$/,'');if(!path)return window.location.href;return /^https?:/i.test(path)?path:`${base}/${String(path).replace(/^\//,'')}`;}
-function songShareUrl(id){return absoluteUrl(`index.php?song=${encodeURIComponent(id)}`)}
+function songShareUrl(id){return absoluteUrl(`index.php?song=${encodeURIComponent(id)}&card=303`)}
 async function copyText(text){try{await navigator.clipboard.writeText(text);return true}catch{return false}}
 function sharePanel(kind,id=''){
  const s=kind==='song'?byId.get(id):null;if(kind==='song'&&!s){toast('Choose a song first.');return;}
  const url=kind==='song'?songShareUrl(id):absoluteUrl('index.php');
  const title=s?`${s.title} — ${s.artist}`:'SoundAura — A place to listen';
  const text=s?`Listen to ${s.title} by ${s.artist} on SoundAura`:'SoundAura — More than a player. A place to listen.';
- const message=text+'\n'+url;
+ const message=url;
  const wa='https://api.whatsapp.com/send?text='+encodeURIComponent(message);
  const tg='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text);
- const image=s?cover(s):'assets/brand/soundaura-share-card.jpg?v=170';
- const body=`<div class="sa-share-preview ${s?'':'sa-share-site-preview'}"><img src="${esc(image)}" onerror="this.onerror=null;this.src='assets/brand/soundaura-share-card.jpg'" alt="Share card preview"/><div><b>${esc(title)}</b><small>${esc(text)}</small><span class="sa-share-domain">soundaura.online</span></div></div><div class="sa-share-url">${esc(url)}</div>`;
+ const image=s&&location.protocol!=='file:'?'share-card.php?song='+encodeURIComponent(id)+'&v=303':'assets/brand/site-303.jpg';
+ const body=`<div class="sa-share-preview sa-share-site-preview"><img src="${esc(image)}" onerror="this.onerror=null;this.src='assets/brand/site-303.jpg'" alt="Share card preview"/><div><b>${esc(title)}</b><small>${esc(text)}</small><span class="sa-share-domain">soundaura.online</span></div></div><div class="sa-share-url">${esc(url)}</div>`;
  const buttons=`<button class="button btn-primary" data-action="share-copy" data-share-url="${esc(url)}">${icon('share')} Copy link</button><a class="button btn-outline" target="_blank" rel="noopener noreferrer" href="${esc(wa)}">WhatsApp</a><a class="button btn-outline" target="_blank" rel="noopener noreferrer" href="${esc(tg)}">Telegram</a><button class="button btn-outline" data-action="share-native" data-share-url="${esc(url)}" data-share-title="${esc(title)}" data-share-text="${esc(text)}">${icon('share')} More apps</button>`;
  showModal(s?'Share this song':'Share SoundAura',body,buttons);
 }
@@ -498,7 +498,7 @@ function setLayout(mode){
 }
 function settingsModal(){
  showModal('Make SoundAura Yours',`<div class="settings-subtitle">Your interface, your choice. Every setting saves automatically in this browser.</div>
- ${nazariya?.render()||''}
+ 
  ${serverBoot?.user?'<div class="setting-group"><h3>Notifications</h3><button class="choice-chip" data-action="fm-settings">Farmaish notification settings</button></div>':''}
  <div class="setting-group"><h3>Appearance</h3><div class="settings-grid"><label>Color mode<select class="form-input" data-setting="theme"><option value="dark" ${st.theme==='dark'?'selected':''}>Dark</option><option value="light" ${st.theme==='light'?'selected':''}>Light</option><option value="auto" ${st.theme==='auto'?'selected':''}>System / Auto</option></select></label></div></div><div class="setting-group"><h3>Playback preferences</h3><label class="setting-check"><input type="checkbox" data-setting-check="resume" ${st.resume?'checked':''}/> Smart Resume</label><label class="setting-range">Playback speed <output id="settingsSpeedLabel">${st.speed.toFixed(2)}×</output><input type="range" min="0.5" max="2" step="0.05" data-setting="speed" value="${st.speed}"/></label></div>
  <button class="choice-chip" data-action="about">About SoundAura</button>`, `<button class="button btn-outline" data-action="settings-reset">Reset interface</button><button class="button btn-primary" data-action="close-modal">Done</button>`);
@@ -507,7 +507,7 @@ function settingsModal(){
 function setSpeed(value){st.speed=clamp(Math.round(Number(value)*20)/20,.5,2);audio.playbackRate=st.speed;updateTransport();if($('settingsSpeedLabel'))$('settingsSpeedLabel').textContent=st.speed.toFixed(2)+'×';save();}
 function togglePanel(panel){const mobile=mobileMode();
  if(mobile){const opening=!$(panel==='left'?'sidebar':'inspector').classList.contains('open');$('sidebar').classList.remove('open');$('inspector').classList.remove('open');$(panel==='left'?'sidebar':'inspector').classList.toggle('open',opening);$('drawerBackdrop').classList.toggle('show',opening);}
- else{if(panel==='left')st.leftOpen=!st.leftOpen;else st.rightOpen=!st.rightOpen;applyInterface()}
+ else $(panel==='left'?'sidebar':'inspector').classList.toggle('open');
 }
 function initResize(){for(const [id,panel] of [['leftSash','left'],['rightSash','right']]){$(id).addEventListener('pointerdown',ev=>{if(window.innerWidth<=1050)return;ev.preventDefault();const el=$(id);el.setPointerCapture(ev.pointerId);const move=e=>{const width=panel==='left'?e.clientX-10:window.innerWidth-e.clientX-10;if(panel==='left')st.leftWidth=clamp(width,180,380);else st.rightWidth=clamp(width,235,440);document.documentElement.style.setProperty(panel==='left'?'--sidebar-width':'--inspector-width',(panel==='left'?st.leftWidth:st.rightWidth)+'px');};const up=()=>{el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);applyInterface()};el.addEventListener('pointermove',move);el.addEventListener('pointerup',up,{once:true});});}}
 
@@ -612,7 +612,7 @@ $('modalShade').addEventListener('input',e=>{if(e.target.id==='saPickerSearch')r
 $('modalShade').addEventListener('change',e=>{const id=e.target.dataset.saPick;if(!id||!byId.has(id))return;if(e.target.checked)saPickerSelection.add(id);else saPickerSelection.delete(id);const btn=$('saPickerApply');if(btn){btn.textContent='Add selected ('+saPickerSelection.size+')';btn.disabled=!saPickerSelection.size;}});
 
 function action(name,el){const id=el?.dataset.id;const label=el?.dataset.name;if(el?.closest?.('.sa-context-menu'))closeContextMenu();switch(name){
- case 'about':showModal('About SoundAura','<article class="about-soundaura"><img src="assets/brand/soundaura-share-card.jpg" width="1731" height="909" alt="SoundAura beneath a moonlit sky"><div><h3>More than a player. A place to listen.</h3><p>Wahi purani ghazal phir se sunni ho, ya kisi shaam ek nayi dhun mil jaaye. Apni pasand sambhaal kar rakho, aur jis gaane ki kami lage, uski Farmaish bhej do.</p></div></article>');break;
+ case 'about':showModal('About SoundAura','<article class="about-soundaura"><img src="assets/brand/site-303.jpg" width="1731" height="909" alt="SoundAura beneath a moonlit sky"><div><h3>More than a player. A place to listen.</h3><p>Wahi purani ghazal phir se sunni ho, ya kisi shaam ek nayi dhun mil jaaye. Apni pasand sambhaal kar rakho, aur jis gaane ki kami lage, uski Farmaish bhej do.</p></div></article>');break;
  case 'suggest-refresh':refreshSimilar();toast('Recommendations refreshed');break;
  case 'queue-current':if(current())action('queue-add',{dataset:{id:st.currentId}});else toast('Choose a song first');break;
  case 'row-menu':{const r=el.getBoundingClientRect();showContextMenu(el,r.right,r.bottom);break;}
@@ -675,7 +675,7 @@ function action(name,el){const id=el?.dataset.id;const label=el?.dataset.name;if
  case 'queue-full':st.queueShowLimit=60;showQueueModal();break;case 'queue-more':st.queueShowLimit+=60;showQueueModal();break;
  case 'queue-save':{const name='Queue Snapshot '+new Date().toLocaleString();st.lists[name]=st.queue.slice();save();renderSidebarPlaylists();closeModal();toast('Queue saved as playlist');break}
  case 'queue-tab':setInspectorTab('queue');break;case 'now-tab':setInspectorTab('now');break;
- case 'theme':st.theme=st.theme==='dark'?'light':'dark';applyInterface();break;case 'settings':settingsModal();break;case 'layout-set':setLayout(label);break;case 'nazariya-set':{if(nazariya?.select(label)){settingsModal();document.querySelector('.nazariya-option[aria-pressed="true"]')?.focus({preventScroll:true});}break;}case 'toggle-section':{const name=el.dataset.section;st.sections[name]=!st.sections[name];applyInterface();break}case 'collapse-card':{const name=el.dataset.card;st.cards[name]=!st.cards[name];applyInterface();break}case 'settings-reset':{nazariya?.reset();Object.assign(st,{layout:'balanced',theme:'dark',accent:'cyan',fontScale:100,density:'normal',leftOpen:true,rightOpen:true,leftWidth:232,rightWidth:303,tableHeight:375,sections:{...defaultSections},cards:{...defaults.cards}});applyInterface();settingsModal();toast('Interface reset to Balanced.');break}
+ case 'theme':st.theme=st.theme==='dark'?'light':'dark';applyInterface();break;case 'settings':settingsModal();break;case 'layout-set':setLayout(label);break;case 'toggle-section':{const name=el.dataset.section;st.sections[name]=!st.sections[name];applyInterface();break}case 'collapse-card':{const name=el.dataset.card;st.cards[name]=!st.cards[name];applyInterface();break}case 'settings-reset':{Object.assign(st,{layout:'balanced',theme:'dark',accent:'cyan',fontScale:100,density:'normal',leftOpen:true,rightOpen:true,leftWidth:232,rightWidth:303,tableHeight:375,sections:{...defaultSections},cards:{...defaults.cards}});applyInterface();settingsModal();toast('Mehfil settings restored.');break}
  case 'focus':{if(st.layout!=='simple'){st.returnLayout=st.layout;st.returnPanels={left:st.leftOpen,right:st.rightOpen,sections:{...st.sections}};st.layout='simple';st.leftOpen=false;st.rightOpen=false;st.sections={hero:false,discover:false,songs:true,extras:false};}else{st.layout=st.returnLayout||'balanced';if(st.returnPanels){st.leftOpen=st.returnPanels.left;st.rightOpen=st.returnPanels.right;st.sections=st.returnPanels.sections;}}applyInterface();toast(st.layout==='simple'?'Focus mode on':'Full interface restored');break}
  case 'resume':st.resume=!st.resume;$('resumeSwitch').classList.toggle('on',st.resume);save();toast('Smart Resume '+(st.resume?'on':'off'));break;
  case 'import':$('importPicker').click();break;case 'export':exportData();break;
@@ -684,11 +684,11 @@ function action(name,el){const id=el?.dataset.id;const label=el?.dataset.name;if
  case 'close-modal':closeModal();break;
 }}
 document.addEventListener('click',e=>{if(!e.target.closest('.speed-control')&&$('speedPanel').classList.contains('open')){$('speedPanel').classList.remove('open');$('speedBtn').setAttribute('aria-expanded','false');$('speedPanel').setAttribute('aria-hidden','true');}const target=e.target.closest('[data-action]');if(target){if(target.tagName==='A')return;action(target.dataset.action,target);return}const view=e.target.closest('[data-view]');if(view){const key=view.dataset.view;setView(key);const target=({moods:'moodTiles',genres:'genreTiles',activities:'mehfilTiles',playlists:'sidebarPlaylists'})[key];
- if(target){if(key==='playlists'){if(mobileMode()){$('sidebar').classList.add('open');$('drawerBackdrop').classList.add('show');}else if(!st.leftOpen)togglePanel('left');}else if(!st.sections.discover){st.sections.discover=true;applyInterface();}$(target)?.parentElement.scrollIntoView({block:'nearest'});}
+ if(target){if(key==='playlists'){if(mobileMode()){$('sidebar').classList.add('open');$('drawerBackdrop').classList.add('show');}else $('sidebar').classList.add('open');}else if(!st.sections.discover){st.sections.discover=true;applyInterface();}$(target)?.parentElement.scrollIntoView({block:'nearest'});}
  else if(view.closest('.top-nav')){$('mainContent').scrollTop=0;}else revealSongs()}});
 $('auraMode')?.addEventListener('change',e=>{auraMode=e.target.value;renderAura()});
 const searchInput=$('search'),suggestions=$('searchSuggestions');
-function hideSuggestions(){suggestions.hidden=true;suggestions.replaceChildren();}
+function hideSuggestions(){suggestions.hidden=true;suggestions.textContent='';}
 function submitSearch(){
  hideSuggestions();searchInput.blur();$('sidebar').classList.remove('open');$('drawerBackdrop').classList.remove('show');
  const table=document.querySelector('.table-scroll');if(table)table.scrollTop=0;
@@ -732,7 +732,7 @@ $('newPlaylistName')?.addEventListener('keydown',e=>{if(e.key==='Enter')playlist
 audio.addEventListener('playing',()=>{saMediaMetadata();saMediaPosition();st.playbackError=false;st.playing=true;guestPlaybackStart();renderTable();updateTransport()});audio.addEventListener('pause',()=>{st.playing=false;updateTransport();if(st.currentId&&!audio.ended&&audio.readyState>=1&&audio.paused){st.last={id:st.currentId,time:audio.currentTime};st.positions[st.currentId]=audio.currentTime;save()}});audio.addEventListener('timeupdate',()=>{updateProgress();guestListeningTick();});
  window.addEventListener('pagehide',()=>{persistGuestHabits();if(st.currentId&&audio.currentSrc&&!st.playbackError){st.last={id:st.currentId,time:audio.currentTime||0};st.positions[st.currentId]=audio.currentTime||0;save();}});audio.addEventListener('ended',()=>{if(st.currentId)st.positions[st.currentId]=0;if(st.playOnce){st.playOnce=false;audio.pause();save();toast('Play Once complete');return;}if(st.repeat===1){audio.currentTime=0;audio.play().catch(()=>{})}else nextTrack(1)});audio.addEventListener('error',()=>{if(st.currentId){const isRemote=audio.currentSrc.startsWith('https://');st.playbackError=true;st.playing=false;renderCurrent();updateTransport();mediaIssue(isRemote?'Audio unavailable. Check your connection, then select the song again.':'Local MP3 unavailable. Reconnect your music folder.')}});
 document.addEventListener('dragstart',e=>{if(e.target.closest('img'))e.preventDefault()});
-document.addEventListener('keydown',e=>{const editing=['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName);if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('search').focus();return}if(e.key==='Escape'){closeModal();if($('immersive').classList.contains('open'))toggleImmersive();return}if(editing)return;if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();action('playpause')}if(e.key==='ArrowRight'&&e.altKey)seekSeconds(10);if(e.key==='ArrowLeft'&&e.altKey)seekSeconds(-10)});
+document.addEventListener('keydown',e=>{const editing=['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName);if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('search').focus();return}if(e.key==='Escape'){if(!mobileMode()&&!$('modalShade').classList.contains('open')&&!$('immersive').classList.contains('open')){const drawer=$('sidebar').classList.contains('open')?$('sidebar'):$('inspector');drawer.classList.remove('open');return}closeModal();if($('immersive').classList.contains('open'))toggleImmersive();return}if(editing)return;if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();action('playpause')}if(e.key==='ArrowRight'&&e.altKey)seekSeconds(10);if(e.key==='ArrowLeft'&&e.altKey)seekSeconds(-10)});
 // Initialise with useful, truthful demo state: nothing is 'playing' until a real MP3 is selected.
 function welcomeBack() {
  if (window.saNoticeSettings?.greetings === false) return;

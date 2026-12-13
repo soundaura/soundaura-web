@@ -66,14 +66,14 @@ if($shareSongMeta){
  $songTitle=(string)($shareSongMeta['title'] ?? 'Shared Song');
  $songArtist=(string)($shareSongMeta['artist'] ?? 'Unknown Artist');
  $songVersion=(string)($shareSongMeta['version'] ?? 'Original');
- $shareTitle='Listen on SoundAura — '.$songTitle.' · '.$songArtist;
- $shareDescription=$songArtist.' · '.$songVersion.'. Open this track in SoundAura.';
- $shareImage=$baseUrl.'/share-card.php?song='.rawurlencode($shareSongId).'&v=171-artwork';
- $shareUrl=$baseUrl.'/index.php?song='.rawurlencode($shareSongId);
+ $shareTitle=$songTitle.' — '.$songArtist;
+ $shareDescription=$songVersion.' · Listen on SoundAura';
+ $shareImage=$baseUrl.'/share-card.php?song='.rawurlencode($shareSongId).'&v=303';
+ $shareUrl=$baseUrl.'/index.php?song='.rawurlencode($shareSongId).'&card=303';
 }else{
  $shareTitle='SoundAura — More than a player. A place to listen.';
  $shareDescription='A calm, cinematic place to listen to your music.';
- $shareImage=$baseUrl.'/assets/brand/soundaura-share-card.jpg?v=170';
+ $shareImage=$baseUrl.'/assets/brand/site-303.jpg';
  $shareUrl=$baseUrl.'/index.php';
 }
 $metaTags='<title>'.htmlspecialchars($shareTitle,ENT_QUOTES,'UTF-8').'</title>'
@@ -83,6 +83,7 @@ $metaTags='<title>'.htmlspecialchars($shareTitle,ENT_QUOTES,'UTF-8').'</title>'
  . "\n<meta property=\"og:title\" content=\"".htmlspecialchars($shareTitle,ENT_QUOTES,'UTF-8')."\" />"
  . "\n<meta property=\"og:description\" content=\"".htmlspecialchars($shareDescription,ENT_QUOTES,'UTF-8')."\" />"
  . "\n<meta property=\"og:image\" content=\"".htmlspecialchars($shareImage,ENT_QUOTES,'UTF-8')."\" />"
+ . '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="SoundAura music preview">'
  . "\n<meta name=\"twitter:title\" content=\"".htmlspecialchars($shareTitle,ENT_QUOTES,'UTF-8')."\" />"
  . "\n<meta name=\"twitter:description\" content=\"".htmlspecialchars($shareDescription,ENT_QUOTES,'UTF-8')."\" />"
  . "\n<meta name=\"twitter:image\" content=\"".htmlspecialchars($shareImage,ENT_QUOTES,'UTF-8')."\" />";
@@ -91,7 +92,7 @@ $html=preg_replace('/<title>.*?<\/title>/is',$metaTags,$html,1);
 
 $script='<script>window.SOUNDAURA_BOOTSTRAP='.json_encode($boot,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE).';window.SOUNDAURA_PUBLISHED_OVERRIDES='.json_encode($overrides,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE).';window.SOUNDAURA_SHARED_SONG_ID='.json_encode($shareSongId,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE).';</script>';
 $html=preg_replace_callback('/<script src="data\/catalog\.js(?:\?[^"]*)?"><\/script>/', static fn($m) => $script.$m[0], $html, 1);
-$html=str_replace('<script src="js/app.js?v=191"></script>','<script src="js/app.js?v=191"></script><script src="js/account.js?v=190"></script>',$html);
+$html=str_replace('<script src="js/app.js?v=303"></script>','<script src="js/app.js?v=303"></script><script src="js/account.js?v=190"></script>',$html);
 
 $html=str_replace('<script src="data/media_sources.js">',fm_page_data($user).'<script src="js/farmaish-catalog.js?v=201"></script><script src="data/media_sources.js">',$html);
 $html=str_replace('</body>','<script src="js/farmaish.js?v=190"></script><script src="js/practice-loop.js?v=301"></script></body>',$html);

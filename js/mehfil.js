@@ -53,27 +53,38 @@
  small.addEventListener('change',render);
  new MutationObserver(()=>{if(mode==='home'&&!start)render()}).observe($('recentGrid'),{childList:true});
  render();
- // Hide the side panels visually on wide screens until requested. Keep saved layout settings.
- function wide(){document.body.classList.toggle('mf-wide',root.dataset.nazariya==='mehfil')}
- wide();new MutationObserver(wide).observe(root,{attributes:true,attributeFilter:['data-nazariya']});
- document.addEventListener('click',e=>{
-   if(!document.body.classList.contains('mf-wide')||innerWidth<=1050)return;
-   const target=e.target.closest('[data-action],[data-view]');
-   if(!target)return;
-   const action=target.dataset.action;
-   if(!['toggle-sidebar','toggle-inspector','layout-set','focus','queue-tab','now-tab'].includes(action)&&target.dataset.view!=='playlists')return;
-   document.body.classList.remove('mf-wide');
-   if((action==='toggle-sidebar'&&!document.body.classList.contains('left-hidden'))||
-      (action==='toggle-inspector'&&!document.body.classList.contains('right-hidden')))e.stopPropagation();
- },true);
+ // Each desktop drawer has its own state, independent of the saved layout.
+ for(const [id,selector] of [['sidebar','[data-action="sidebar"],[data-action="toggle-sidebar"]'],['inspector','[data-action="toggle-inspector"]']]){
+   const drawer=$(id);
+   function reflect(){document.querySelectorAll(selector).forEach(button=>button.setAttribute('aria-expanded',String(drawer.classList.contains('open'))))}
+   new MutationObserver(reflect).observe(drawer,{attributes:true,attributeFilter:['class']});reflect();
+ }
+ const compact=matchMedia('(max-width:750px), (max-height:600px) and (orientation:landscape) and (pointer:coarse)');
+ function header(){
+   $('search').placeholder=compact.matches?'Search':'Search songs, artists, genres, moods…';
+   for(const id of ['sidebar','inspector'])$(id).classList.remove('open');
+   $('drawerBackdrop').classList.remove('show');
+ }
+ compact.addEventListener('change',header);header();
+ for(const button of document.querySelectorAll('.eh-tools button'))button.title=button.getAttribute('aria-label');
+ function loopIcon(){
+   const src=$('playbackModeBtn'), btn=$('ehMode');
+   btn.replaceChildren ? btn.replaceChildren($('playbackModeIcon').cloneNode(true)) : btn.innerHTML=$('playbackModeIcon').innerHTML;
+   btn.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+   btn.dataset.mode=src.dataset.mode||'Off';
+   btn.setAttribute('aria-label',src.getAttribute('aria-label')||'Playback mode');
+   btn.title=src.title;
+ }
+ new MutationObserver(loopIcon).observe($('playbackModeLabel'),{childList:true,subtree:true,characterData:true});
+ loopIcon();
  // No independent playback state. Forward the second seek control to the original.
  const audio=$('audio'),imm=$('immersive');
  function sync(){
    $('ehNow').textContent=$('elapsed').textContent;
    $('ehTotal').textContent=$('duration').textContent;
    $('ehSeek').value=$('seek').value;
-   $('ehMode').textContent=$('playbackModeLabel').textContent;
-   $('ehMode').title=$('playbackModeBtn').title;
+
+
  }
  $('ehSeek').oninput=()=>{$('seek').value=$('ehSeek').value;$('seek').dispatchEvent(new Event('input',{bubbles:true}));sync()};
  for(const ev of ['timeupdate','durationchange','loadedmetadata','seeked','emptied'])audio.addEventListener(ev,sync);

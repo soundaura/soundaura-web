@@ -5,7 +5,7 @@ header('Content-Type: image/jpeg');
 header('X-Content-Type-Options: nosniff');
 header('Cache-Control: public, max-age=3600');
 $siteRoot=__DIR__;
-$background=$siteRoot.'/assets/brand/soundaura-share-card.jpg';
+$background=$siteRoot.'/assets/brand/site-303.jpg';
 function fallback(string $path): void { if(is_file($path)){readfile($path);} exit; }
 if(!function_exists('imagecreatefromjpeg') || !function_exists('imagejpeg')) fallback($background);
 $id=$_GET['song']??'';
@@ -26,7 +26,7 @@ try {
  }
 } catch(Throwable $e){ /* Use the existing static cover when the database is unavailable. */ }
 if(!$song) fallback($background);
-$base=@imagecreatefromjpeg($background);
+$base=@imagecreatefromjpeg($siteRoot.'/assets/brand/listen-303.jpg');
 if(!$base) fallback($background);
 $coverPath=(string)($song['art']??'');
 $coverPath=ltrim(str_replace('\\','/',$coverPath),'/');
@@ -39,15 +39,16 @@ if($hostedCover && is_file($hostedCover)){
   $bytes=@file_get_contents($full);
   if($bytes!==false && strlen($bytes)<8000000) $art=@imagecreatefromstring($bytes);
 }
-$w=imagesx($base);$h=imagesy($base);
-if($art){
- $side=(int)($h*0.65);$x=$w-$side-72;$y=(int)(($h-$side)/2);
- // Dark outer frame and album art on the right; retain branded gradient background.
- $shadow=imagecolorallocatealpha($base,2,10,24,30);
- imagefilledrectangle($base,$x-13,$y-13,$x+$side+13,$y+$side+13,$shadow);
- $aw=imagesx($art);$ah=imagesy($art);$crop=min($aw,$ah);
- imagecopyresampled($base,$art,$x,$y,(int)(($aw-$crop)/2),(int)(($ah-$crop)/2),$side,$side,$crop,$crop);
- imagedestroy($art);
-}
-imagejpeg($base,null,88);
+if(!$art) fallback($background);
+// The 1200x630 template reserves x=0..674 for branding and x=729..1151 for the frame.
+$ink=imagecolorallocate($base,9,19,40);
+imagefilledrectangle($base,729,120,1151,510,$ink);
+imagefilledrectangle($base,745,104,1135,526,$ink);
+foreach([745,1135] as $cx) foreach([120,510] as $cy) imagefilledellipse($base,$cx,$cy,32,32,$ink);
+$aw=imagesx($art);$ah=imagesy($art);
+$scale=390/max(1,$aw,$ah);
+$dw=max(1,(int)round($aw*$scale));$dh=max(1,(int)round($ah*$scale));
+imagecopyresampled($base,$art,940-intdiv($dw,2),315-intdiv($dh,2),0,0,$dw,$dh,$aw,$ah);
+imagedestroy($art);
+imagejpeg($base,null,92);
 imagedestroy($base);
