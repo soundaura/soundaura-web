@@ -5,10 +5,13 @@
  background:#081a31 var(--wash) center/cover no-repeat!important;
  border:1px solid #c3e6ff1a;overflow:hidden;border-radius:19px
 }
-#mainContent .feature-grid .hero.panel[data-frame]{
- background-image:var(--wash),var(--lake)!important;
- background-size:cover,cover!important;background-position:center,center!important
+#mainContent .hero.panel .pehar-image{
+ position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center;border:0;pointer-events:none;z-index:0
 }
+#mainContent .feature-grid .hero.panel:after{
+ content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:var(--wash);pointer-events:none;z-index:1
+}
+#mainContent .hero.panel .hero-content{position:relative;z-index:2}
 #mainContent .hero.panel[data-frame=desktop]{aspect-ratio:10/3;width:100%}
 #mainContent .hero.panel[data-frame=tablet]{aspect-ratio:2/1;width:100%;--wash:linear-gradient(90deg,#06132eef,#05132899 45%,transparent 79%)}
 #mainContent .hero.panel .hero-content{margin:0;padding:20px 4.6%;max-width:none;width:100%;text-align:left}
@@ -39,3 +42,31 @@
  #mainContent .hero.panel .hero-actions .button svg{display:none}
  #mainContent .feature-stack{grid-template-columns:1fr}
 }
+
+/* Phase 5 • Music cards reserve the right third for artwork. */
+#mainContent .sun-card,#mainContent .today-banner{--art:url('../assets/brand/dhun-wide-505.webp');--tint:#ffd499}
+#mainContent .aura-card,#mainContent .recommend-banner{--art:url('../assets/brand/aura-wide-505.webp');--tint:#93edff}
+#mainContent .sun-card:not([data-art-size=wide]),#mainContent .today-banner:not([data-art-size=wide]){--art:url('../assets/brand/dhun-compact-505.webp')}
+#mainContent .aura-card:not([data-art-size=wide]),#mainContent .recommend-banner:not([data-art-size=wide]){--art:url('../assets/brand/aura-compact-505.webp')}
+#mainContent .mini-feature,#mainContent .recommend-banner,#mainContent .today-banner{
+ box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;min-width:0;width:100%;
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;
+ background:#010620 var(--art) right center/100% auto no-repeat!important;
+ border:1px solid #99dcff30;border-radius:16px;gap:5px;min-height:112px;height:auto;
+ color:white;padding:16px 34% 16px 17px;cursor:pointer
+}
+#mainContent .mini-feature:before,#mainContent .today-banner:before,#mainContent .recommend-banner:before{
+ content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#041126d9,rgba(4,17,38,.48) 47%,transparent 70%);pointer-events:none
+}
+#mainContent .mini-feature-body,#mainContent .recommend-banner>span:nth-child(2){min-width:0;max-width:100%;flex:none;gap:5px}
+#mainContent .feature-stack .feature-icon,#mainContent .recommend-art,#mainContent .recommend-banner>span:nth-child(2)>small:first-child{display:none}
+#mainContent .mini-feature b,#mainContent .today-banner b,#mainContent .recommend-banner b{white-space:normal;font:700 16px/1.22 system-ui,sans-serif;color:white;overflow-wrap:anywhere;letter-spacing:-.025em}
+#mainContent .mini-feature small,#mainContent .today-banner small,#mainContent .recommend-banner small{color:#c2d2e5;font:400 12px/1.32 system-ui,sans-serif;white-space:normal}
+#mainContent [data-art-size]>.play-round{position:static;display:grid;background:none;border:0;border-radius:0;color:var(--tint);width:18px;height:18px;margin-top:4px}
+#mainContent [data-art-size]>.play-round svg{width:16px;height:16px}
+#mainContent [data-art-size=small]{min-height:102px;padding:12px 34% 12px 12px}
+#mainContent [data-art-size=small] b{font-size:13px}
+#mainContent [data-art-size=small] small{display:none}
+#mainContent [data-art-size=compact] b{font-size:15px}
+#mainContent [data-art-size]:hover{border-color:var(--tint)}
+@media(max-width:580px){#mainContent .feature-stack{grid-template-columns:minmax(0,1fr)!important}}

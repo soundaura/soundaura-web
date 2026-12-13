@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="theme-color" content="#071522" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta property="og:type" content="website" />
@@ -23,12 +24,12 @@
   <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16-202.png" />
   <link rel="shortcut icon" href="assets/brand/favicon-202.ico" />
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-202.png" />
-  <link rel="stylesheet" href="css/app.css?v=170" />
+  <link rel="stylesheet" href="css/app.css?v=505" />
   
   <link rel="stylesheet" href="css/nazariya.css?v=202" />
 <link rel="stylesheet" href="css/listening.css?v=191">
 <link rel="stylesheet" href="css/mehfil.css?v=303">
-<link rel="stylesheet" href="css/pehar.css?v=404">
+<link rel="stylesheet" href="css/pehar.css?v=505">
 </head>
 <body data-theme="dark">
   <div id="launchArt" aria-hidden="true"><picture><source media="(orientation: portrait)" srcset="assets/brand/lake-tall.webp"><img src="assets/brand/lake-wide.webp" alt="" fetchpriority="high"></picture></div>
@@ -130,7 +131,7 @@
     </main>
 
     <aside class="inspector" id="inspector"><div class="queue-card panel" data-card="queue"><button class="card-collapse" data-action="collapse-card" data-card="queue" aria-label="Collapse queue" title="Collapse queue"><span data-i="chevron-down"></span></button><div class="right-tabs"><button class="right-tab active" data-action="queue-tab" aria-pressed="true"><span data-i="list"></span> Queue <span id="queueCount">0</span></button><button class="right-tab" data-action="now-tab" aria-pressed="false"><span data-i="music"></span>Now Playing</button></div><div id="queueNowSummary" class="queue-now-summary" hidden></div><div class="queue-list" id="queueRows"><p class="empty-hint">Your queue will appear here.</p></div><button class="view-queue" data-action="queue-full">View full queue <span data-i="arrow-right"></span></button></div>
-      <div class="now-card panel" data-card="now"><button class="card-collapse" data-action="collapse-card" data-card="now" aria-label="Collapse now playing" title="Collapse now playing"><span data-i="chevron-down"></span></button><div class="right-title"><span data-i="audio"></span>Now Playing</div><div class="now-main"><img id="sideCover" src="assets/brand/default-cover.webp?v=170" alt="Album art"/><div><strong id="sideTitle">Nothing playing</strong><p id="sideArtist">Choose a song to begin</p><div class="now-actions"><button data-action="favorite-current" title="Favorite" class="icon-btn"><span data-i="heart"></span></button><button data-action="add-current" title="Add to playlist" class="icon-btn"><span data-i="plus"></span></button><button data-action="share-current" title="Share this song" class="icon-btn"><span data-i="share"></span></button><button data-action="song-menu" class="icon-btn" title="More"><span data-i="more"></span></button></div></div></div>
+      <div class="now-card panel" data-card="now"><button class="card-collapse" data-action="collapse-card" data-card="now" aria-label="Collapse now playing" title="Collapse now playing"><span data-i="chevron-down"></span></button><div class="right-title"><span data-i="audio"></span>Now Playing</div><div class="now-main"><img id="sideCover" src="assets/brand/default-cover.webp?v=505" alt="Album art"/><div><strong id="sideTitle">Nothing playing</strong><p id="sideArtist">Choose a song to begin</p><div class="now-actions"><button data-action="favorite-current" title="Favorite" class="icon-btn"><span data-i="heart"></span></button><button data-action="add-current" title="Add to playlist" class="icon-btn"><span data-i="plus"></span></button><button data-action="share-current" title="Share this song" class="icon-btn"><span data-i="share"></span></button><button data-action="song-menu" class="icon-btn" title="More"><span data-i="more"></span></button></div></div></div>
       <div class="inside-sep"></div><div class="small-section-title"><span data-i="layers"></span> Song Versions</div><div id="versionButtons" class="version-buttons"><span class="muted-small">Select a song to find related versions.</span></div>
       <div class="inside-sep"></div><div class="small-section-title"><span data-i="heart"></span>You May Also Like<button class="icon-btn" data-action="suggest-refresh" title="Refresh recommendations" aria-label="Refresh recommendations">↻</button></div><div id="suggestedRows" class="suggested-list"></div></div>
     </aside>
@@ -139,7 +140,7 @@
 
   <footer class="player sa-player-v096" aria-label="SoundAura music player">
     <div class="player-track">
-      <img id="playerCover" src="assets/brand/default-cover.webp?v=170" alt="Currently playing artwork" draggable="false" />
+      <img id="playerCover" src="assets/brand/default-cover.webp?v=505" alt="Currently playing artwork" draggable="false" />
       <div class="player-track-text"><b id="playerTitle">The music is waiting...</b><small id="playerArtist">Choose a song from your library</small></div>
       <div class="sa-player-track-actions">
         <button class="icon-btn" data-action="favorite-current" title="Favorite song" aria-label="Favorite song"><span data-i="heart"></span></button>
@@ -175,7 +176,7 @@
 
   <div id="drawerBackdrop" class="drawer-backdrop" data-action="close-drawers"></div>
   <div class="modal-shade" id="modalShade" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle">SoundAura</h2><button class="icon-btn" data-action="close-modal" aria-label="Close dialog"><span data-i="x"></span></button></div><div class="modal-body" id="modalBody"></div><div class="modal-footer" id="modalFooter"></div></div></div>
-  <div class="immersive" id="immersive" aria-hidden="true"><div class="imm-back"></div><button class="imm-close icon-btn" data-action="immersive" aria-label="Close immersive"><span data-i="x"></span></button><div class="imm-content"><span class="eyebrow">EHSAAS &nbsp; / &nbsp; NOW PLAYING</span><img id="immCover" src="assets/brand/default-cover.webp?v=170" alt="Album art"/><h1 id="immTitle">SoundAura</h1><p id="immArtist">A place to listen.</p><canvas id="visualizer" width="680" height="100"></canvas><div class="eh-time"><span id="ehNow">0:00</span><input id="ehSeek" type="range" min="0" max="1000" value="0" aria-label="Seek in Ehsaas"><span id="ehTotal">0:00</span></div><div class="imm-controls"><button class="icon-btn" data-action="seek-back" aria-label="Back 10 seconds">−10</button><button class="icon-btn" data-action="previous" aria-label="Previous"><span data-i="prev"></span></button><button class="play-main" data-action="playpause" aria-label="Play or pause"><span data-i="play"></span></button><button class="icon-btn" data-action="next" aria-label="Next"><span data-i="next"></span></button><button class="icon-btn" data-action="seek-forward" aria-label="Forward 10 seconds">+10</button></div>
+  <div class="immersive" id="immersive" aria-hidden="true"><div class="imm-back"></div><button class="imm-close icon-btn" data-action="immersive" aria-label="Close immersive"><span data-i="x"></span></button><div class="imm-content"><span class="eyebrow">EHSAAS &nbsp; / &nbsp; NOW PLAYING</span><img id="immCover" src="assets/brand/default-cover.webp?v=505" alt="Album art"/><h1 id="immTitle">SoundAura</h1><p id="immArtist">A place to listen.</p><canvas id="visualizer" width="680" height="100"></canvas><div class="eh-time"><span id="ehNow">0:00</span><input id="ehSeek" type="range" min="0" max="1000" value="0" aria-label="Seek in Ehsaas"><span id="ehTotal">0:00</span></div><div class="imm-controls"><button class="icon-btn" data-action="seek-back" aria-label="Back 10 seconds">−10</button><button class="icon-btn" data-action="previous" aria-label="Previous"><span data-i="prev"></span></button><button class="play-main" data-action="playpause" aria-label="Play or pause"><span data-i="play"></span></button><button class="icon-btn" data-action="next" aria-label="Next"><span data-i="next"></span></button><button class="icon-btn" data-action="seek-forward" aria-label="Forward 10 seconds">+10</button></div>
 <div class="eh-tools"><button data-action="favorite-current" aria-label="Toggle favourite"><span data-i="heart"></span></button><button data-action="share-current" aria-label="Share track"><span data-i="share"></span></button><button data-action="cycle-mode" id="ehMode" aria-label="Playback mode"><span data-i="repeat"></span></button><button data-action="queue-panel" aria-label="Queue"><span data-i="list"></span></button></div></div></div>
   <div class="toast-container" id="toasts" aria-live="polite"></div>
   <input type="file" id="folderPicker" webkitdirectory directory multiple hidden accept="audio/mpeg,.mp3" />
@@ -184,7 +185,7 @@
   <audio id="audio" preload="metadata"></audio>
   <script src="data/catalog.js?v=171-artwork"></script><script src="data/media_sources.js"></script>
   <script src="data/intelligence_catalog-v081.js"></script><script src="js/intelligence_engine-v081.js"></script><script src="js/download.js?v=19"></script><script src="js/app.js?v=303"></script>
-<script src="js/mehfil.js?v=303"></script>
-<script src="js/pehar.js?v=404"></script>
+<script src="js/mehfil.js?v=505"></script>
+<script src="js/pehar.js?v=505"></script>
 </body>
 </html>

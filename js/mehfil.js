@@ -4,7 +4,7 @@
  const $=id=>document.getElementById(id), root=document.documentElement;
  const songs=window.SOUNDAURA_CATALOG || [], byId=new Map(songs.map(s=>[s.id,s]));
  const shelf=$('mfShelf'), home=$('mfHome'), artists=$('mfArtists'), more=$('mfNext');
- const fallback='assets/brand/default-cover.webp?v=170';
+ const fallback='assets/brand/default-cover.webp?v=505';
  const groups=new Map();
  for(const s of songs){
    const name=(s.artist||'').split(',')[0].trim();
@@ -39,9 +39,18 @@
      const s=group?(group.find(t=>t.art)||group[0]):item;
      const b=document.createElement('button'), img=document.createElement('img');
      const title=document.createElement('b'),sub=document.createElement('small');
-     img.alt=''; img.onerror=()=>{img.onerror=null;const badge=document.createElement('span');badge.className='mf-missing';badge.setAttribute('aria-hidden','true');badge.textContent=Array.from(title.textContent.trim())[0]||'♪';badge.style.setProperty('--tone',180+String(s.id).split('').reduce((n,c)=>(n*31+c.charCodeAt(0))%100,0));img.replaceWith(badge)};img.src=s.art||fallback;
+     img.alt='';
+     img.onerror=()=>{
+       if(img.getAttribute('src')!==fallback){img.src=fallback;return;}
+       img.onerror=null;
+       const badge=document.createElement('span');
+       badge.className='mf-missing';badge.setAttribute('aria-hidden','true');
+       badge.textContent=Array.from(title.textContent.trim())[0]||'♪';
+       badge.style.setProperty('--tone',205);img.replaceWith(badge);
+     };
+     img.src=s.art||fallback;
      title.textContent=group?item:s.title;sub.textContent=group?group.length+' tracks':s.artist;
-     b.title=title.textContent+' · '+sub.textContent;b.append(img,title,sub);if(!s.art)img.onerror();
+     b.title=title.textContent+' · '+sub.textContent;b.append(img,title,sub);
      if(group)b.onclick=()=>{artist=item;change('artist')};
      else {b.dataset.action='play-song';b.dataset.id=s.id;}
      shelf.append(b);
@@ -96,4 +105,22 @@
    }else if(prev&&prev.isConnected)prev.focus({preventScroll:true});
  }).observe(imm,{attributes:true,attributeFilter:['class']});
  sync();
+})();
+
+// Size by the card, including when the lower listening section expands.
+(() => {
+ const cards=document.querySelectorAll('.mini-feature.sun-card,.mini-feature.aura-card,.recommend-banner,.today-banner');
+ function fit(card){
+   const width=card.clientWidth;
+   if(!width)return;
+   const size=width<275?'small':width<390?'compact':'wide';
+   if(card.dataset.artSize!==size)card.dataset.artSize=size;
+ }
+ if(window.ResizeObserver){
+   const observer=new ResizeObserver(entries=>requestAnimationFrame(()=>entries.forEach(e=>fit(e.target))));
+   cards.forEach(card=>{fit(card);observer.observe(card)});
+ }else{
+   const refresh=()=>cards.forEach(fit);
+   refresh();window.addEventListener('resize',refresh);
+ }
 })();

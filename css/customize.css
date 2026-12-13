@@ -121,7 +121,7 @@ body[data-layout="simple"] .song-table{max-height:calc(100dvh - var(--top) - var
 .eq-zero{height:1px;background:#b6dfdc50;position:absolute;left:0;right:0;top:49%;pointer-events:none}
 .eq-band{height:204px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;position:relative;z-index:1}
 .eq-band output{font-size:10px;color:#c5dce8;min-height:20px}
-.eq-band input[type=range]{appearance:slider-vertical;writing-mode:vertical-lr;direction:rtl;flex:1;width:16px;height:135px;min-height:120px;accent-color:var(--teal)}
+.eq-band input[type=range]{writing-mode:vertical-lr;direction:rtl;flex:1;width:16px;height:135px;min-height:120px;accent-color:var(--teal)}
 .eq-band span{color:#9fc8d8;font-size:10px;white-space:nowrap}
 .eq-note{display:flex;justify-content:space-between;margin-top:7px;color:var(--muted);font-size:10px}
 /* accessibility */
