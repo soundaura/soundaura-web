@@ -1,5 +1,11 @@
 (() => {
 'use strict';
+function requestKey(){
+ if(crypto.randomUUID)return crypto.randomUUID();
+ const b=crypto.getRandomValues(new Uint8Array(16));
+ b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;
+ return Array.from(b,(x,i)=>([4,6,8,10].includes(i)?'-':'')+x.toString(16).padStart(2,'0')).join('');
+}
 const studio=!!window.SOUNDAURA_ADMIN;
 const boot=window.SOUNDAURA_ADMIN || window.SOUNDAURA_BOOTSTRAP;
 const opener=document.getElementById('fmOpen');
@@ -13,7 +19,7 @@ dialog.innerHTML='<header><h2 id="fmHeading">Farmaish</h2><button type="button" 
 document.body.append(dialog);
 const nav=dialog.querySelector('nav'), body=dialog.querySelector('section'), message=dialog.querySelector('[role=status]');
 const badge=document.getElementById('fmBadge');
-let tab=studio?'Queue':'Request a song', data={}, selected='', selection=null, objectUrl='',token=crypto.randomUUID();
+let tab=studio?'Queue':'Request a song', data={}, selected='', selection=null, objectUrl='',token=requestKey();
 let draft={},refreshSerial=0;
 const draftKey='sa:farmaish-draft:'+String(user?.id||'guest');
 try{
@@ -184,10 +190,10 @@ body.addEventListener('submit',async e=>{
  e.preventDefault();const f=e.target,button=f.querySelector('[type=submit]');button.disabled=true;status('Saving…');
  try{
    if(f.id==='fmRequest'){
-     await api('submit',{...Object.fromEntries(new FormData(f)),key:token});token=crypto.randomUUID();draft={};sessionStorage.removeItem(draftKey);tab='My Requests';render();
+     await api('submit',{...Object.fromEntries(new FormData(f)),key:token});token=requestKey();draft={};sessionStorage.removeItem(draftKey);tab='My Requests';render();
    }else if(f.id==='fmSettings'){
      const prefs={};for(const k of Object.keys(emptySettings))prefs[k]=f.elements[k].checked;
-     await api('settings',prefs);
+     await api('settings',prefs);window.saNoticeSettings=prefs;
    }else if(f.id==='fmPublish'){
      const payload=new FormData(f),id=f.dataset.track;
      if(id)payload.set('track_id',id);else payload.set('duration',String(f.querySelector('audio').duration));
@@ -199,6 +205,30 @@ body.addEventListener('submit',async e=>{
    await refresh();render();status('Saved.');
  }catch(err){status(err.message,true);}finally{button.disabled=false;}
 });
+// In-app request alerts only. Never request browser permissions automatically.
+if(user&&!studio){
+ const key='sa:inbox-invite:'+user.id;
+ let active=0,events=0,shown=false;
+ function offer(){
+  if(shown||document.hidden||dialog.open||window.saNoticeSettings?.request_updates!==false||
+     !window.saNoticeSettings?.greetings||document.querySelector('#modalShade.open,#immersive.open')||
+     (active<300&&events<2)||Math.random()>.35)return;
+  const host=document.getElementById('toasts');
+  if(!host||host.childElementCount)return;
+  try{
+   if(Date.now()-Number(localStorage.getItem(key)||0)<30*86400000)return;
+   localStorage.setItem(key,String(Date.now()));
+  }catch{return}
+  shown=true;
+  const box=document.createElement('div');box.className='toast invite';
+  box.innerHTML='Farmaish ka jawaab Inbox mein paana chahoge? <button>Settings</button> <button aria-label="Dismiss">×</button>';
+  box.firstElementChild.onclick=()=>{box.remove();open('Settings')};
+  box.lastElementChild.onclick=()=>box.remove();
+  host.append(box);setTimeout(()=>box.remove(),14000);
+ }
+ document.addEventListener('sa-enjoy',()=>{events++;setTimeout(offer,5500)});
+ setInterval(()=>{if(!document.hidden&&!document.getElementById('audio')?.paused){active+=30;if(active%120===0)offer()}},30000);
+}
 if(studio){
  const upload=document.querySelector('#uploadPanel');
  if(upload){upload.innerHTML='<h2>Upload a song</h2><p>Choose an MP3 and optional cover. Published songs appear in All Songs.</p><button id="fmStudioUpload">Upload or edit a song</button>';upload.querySelector('button').onclick=()=>{selection=null;open('Publish / edit');};}

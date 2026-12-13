@@ -3,7 +3,7 @@
  'use strict';
  const $=id=>document.getElementById(id), root=document.documentElement;
  const songs=window.SOUNDAURA_CATALOG || [], byId=new Map(songs.map(s=>[s.id,s]));
- const shelf=$('mfShelf'), home=$('mfHome'), artists=$('mfArtists'), more=$('mfNext');
+ const shelf=$('mfShelf'), home=$('mfHome'), artists=$('mfArtists');
  const fallback='assets/brand/default-cover.webp?v=505';
  const groups=new Map();
  for(const s of songs){
@@ -29,17 +29,17 @@
    home.setAttribute('aria-pressed',String(mode==='home'));
    artists.setAttribute('aria-pressed',String(mode!=='home'));
    $('mfTitle').textContent=mode==='home'?'Listen now':mode==='artists'?'Browse artists':artist;
-   const size=matchMedia('(max-width:650px)').matches?6:5;
-   more.hidden=list.length<=size;
-   more.textContent=start+size>=list.length?'First ↺':'More →';
-   more.onclick=()=>{start+=size;render()};
+   const oldX=shelf.scrollLeft;
    shelf.textContent='';
-   for(const item of list.slice(start,start+size)){
+   let offset=0;
+   function appendBatch(){
+   for(const item of list.slice(offset,offset+24)){
+     offset++;
      const group=mode==='artists'?groups.get(item):null;
      const s=group?(group.find(t=>t.art)||group[0]):item;
      const b=document.createElement('button'), img=document.createElement('img');
      const title=document.createElement('b'),sub=document.createElement('small');
-     img.alt='';
+     img.loading='lazy';img.alt='';
      img.onerror=()=>{
        if(img.getAttribute('src')!==fallback){img.src=fallback;return;}
        img.onerror=null;
@@ -55,13 +55,28 @@
      else {b.dataset.action='play-song';b.dataset.id=s.id;}
      shelf.append(b);
    }
+   }
+   appendBatch();
+   shelf.onscroll=()=>{if(offset<list.length && shelf.scrollLeft+shelf.clientWidth*2>=shelf.scrollWidth)appendBatch()};
+   shelf.scrollLeft=oldX;
  }
- function change(next){mode=next;start=0;render()}
+ function change(next){mode=next;shelf.scrollLeft=0;render()}
  home.onclick=()=>change('home');artists.onclick=()=>change('artists');
  const small=matchMedia('(max-width:650px)');
  small.addEventListener('change',render);
- new MutationObserver(()=>{if(mode==='home'&&!start)render()}).observe($('recentGrid'),{childList:true});
+ new MutationObserver(()=>{if(mode==='home'&&shelf.scrollLeft<2)render()}).observe($('recentGrid'),{childList:true});
  render();
+ for(const nav of document.querySelectorAll('[data-rail]')){
+   const rail=$(nav.dataset.rail);
+   rail.tabIndex=0;
+   for(const dir of [-1,1]){
+     const b=document.createElement('button');
+     b.setAttribute('aria-label',dir<0?'Scroll left':'Scroll right');
+     b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="'+(dir<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>';
+     b.onclick=()=>rail.scrollBy({left:dir*rail.clientWidth*.84,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+     nav.append(b);
+   }
+ }
  // Each desktop drawer has its own state, independent of the saved layout.
  for(const [id,selector] of [['sidebar','[data-action="sidebar"],[data-action="toggle-sidebar"]'],['inspector','[data-action="toggle-inspector"]']]){
    const drawer=$(id);
@@ -71,7 +86,7 @@
  const compact=matchMedia('(max-width:750px), (max-height:600px) and (orientation:landscape) and (pointer:coarse)');
  function header(){
    $('search').placeholder=compact.matches?'Search':'Search songs, artists, genres, moods…';
-   for(const id of ['sidebar','inspector'])$(id).classList.remove('open');
+   window.dispatchEvent(new Event('sa-panels'));
    $('drawerBackdrop').classList.remove('show');
  }
  compact.addEventListener('change',header);header();

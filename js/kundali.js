@@ -40,7 +40,14 @@ function render(){const q=search.value.trim().toLowerCase();
  }
  stats.textContent=`${songs.length} recording profiles · ${songs.filter(s=>s.researchStatus==='WORK_LEVEL_SOURCE_FOUND').length} work-referenced recordings · ${songs.filter(s=>s.creditConflict).length} credit flags · ${songs.filter(s=>s.moods?.length).length} with mood suggestions. Showing ${Math.min(rows.length,100)} of ${rows.length}.`;
 }
-fetch('data/intelligence_catalog.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Intelligence catalog missing');return r.json()}).then(d=>{
+const source=location.protocol==='file:'?new Promise((resolve,reject)=>{
+ const script=document.createElement('script');
+ script.src='data/intelligence_catalog.js';
+ script.onload=()=>resolve({ok:true,json:()=>({tracks:window.SOUNDAURA_INTELLIGENCE_DATA})});
+ script.onerror=()=>reject(Error('Local Dhun Diary missing'));
+ document.head.append(script);
+}):fetch('data/intelligence_catalog.json',{cache:'no-store'});
+source.then(r=>{if(!r.ok)throw Error('Intelligence catalog missing');return r.json()}).then(d=>{
  songs=Array.isArray(d.tracks)?d.tracks:[];if(genre){let options=[...new Set(songs.map(s=>s.genreSuggestion||'Unclassified'))].sort();for(const name of options){const op=document.createElement('option');op.value=name;op.textContent=name;genre.append(op)}}render();
 }).catch(e=>stats.textContent='Unable to load Dhun Diary: '+e.message);
 for(const el of [search,filter,genre])if(el)el.addEventListener(el===search?'input':'change',render);

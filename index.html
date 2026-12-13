@@ -28,7 +28,7 @@
   
   <link rel="stylesheet" href="css/nazariya.css?v=202" />
 <link rel="stylesheet" href="css/listening.css?v=191">
-<link rel="stylesheet" href="css/mehfil.css?v=303">
+<link rel="stylesheet" href="css/mehfil.css?v=707">
 <link rel="stylesheet" href="css/pehar.css?v=505">
 </head>
 <body data-theme="dark">
@@ -79,7 +79,7 @@
 <section id="mehfilHome" aria-label="Mehfil">
  <div class="mf-head"><h1>Mehfil</h1><button data-action="immersive"><span data-i="headphones"></span> Ehsaas</button></div>
  <div class="mf-tabs"><button id="mfHome" aria-pressed="true">For you</button><button id="mfArtists" aria-pressed="false">Artists</button><button data-view="favorites">Favourites</button><button data-view="playlists">Playlists</button><button data-action="ctx-explore">All songs</button></div>
- <div class="mf-head"><h2 id="mfTitle">For you</h2><button id="mfNext">More →</button></div>
+ <div class="mf-head"><h2 id="mfTitle">For you</h2><div class="rail-nav" data-rail="mfShelf"></div></div>
  <div id="mfShelf"></div>
 </section>
         <div class="module-wrap" data-module="hero"><div class="module-toolbar"><span><span data-i="sparkles"></span> Chaar Pehar</span><button class="module-toggle" data-action="toggle-section" data-section="hero" aria-expanded="true"><span data-i="chevron-down"></span><span class="module-toggle-label">Collapse</span></button></div>
@@ -114,7 +114,7 @@
               <button class="button btn-primary smaller" data-action="aura-start">▶ Play Mix</button>
             </div>
             <p id="auraSubline" class="aura-subline">For You · New discoveries and favourites</p>
-            <div id="auraCards" class="aura-cards" aria-live="polite"><p class="aura-placeholder">Preparing your music suggestions…</p></div>
+            <div class="rail-nav" data-rail="auraCards"></div><div id="auraCards" class="aura-cards" aria-live="polite"><p class="aura-placeholder">Preparing your music suggestions…</p></div>
             <p class="aura-privacy">No paid AI API · no passive scrolling surveillance · listening moods are editorial suggestions, not facts about the audio. <span id="auraCoverage"></span></p>
           </div>
         </details>
@@ -184,8 +184,8 @@
   <input type="file" id="importPicker" hidden accept=".json,application/json" />
   <audio id="audio" preload="metadata"></audio>
   <script src="data/catalog.js?v=171-artwork"></script><script src="data/media_sources.js"></script>
-  <script src="data/intelligence_catalog-v081.js"></script><script src="js/intelligence_engine-v081.js"></script><script src="js/download.js?v=19"></script><script src="js/app.js?v=303"></script>
-<script src="js/mehfil.js?v=505"></script>
+  <script src="data/intelligence_catalog-v081.js"></script><script src="js/intelligence_engine-v081.js"></script><script src="js/download.js?v=19"></script><script src="js/app.js?v=707"></script>
+<script src="js/mehfil.js?v=707"></script>
 <script src="js/pehar.js?v=505"></script>
 </body>
 </html>

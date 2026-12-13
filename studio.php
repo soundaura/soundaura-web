@@ -17,13 +17,13 @@ $html=str_replace('<script src="data/catalog.js"></script>',$script.'<script src
 $html=str_replace('<script src="js/studio.js"></script>','<script src="js/studio.js"></script><script src="js/studio-cloud.js"></script>',$html);
 
 $html=str_replace('<script src="js/studio.js">',fm_page_data($user).'<script src="js/farmaish-catalog.js?v=201"></script><script src="js/studio.js">',$html);
-$html=str_replace('</head>','<link rel="stylesheet" href="css/farmaish.css?v=201"></head>',$html);
-$html=str_replace('</body>','<script src="js/farmaish.js?v=190"></script></body>',$html);
+$html=str_replace('</head>','<link rel="stylesheet" href="css/farmaish.css?v=707"></head>',$html);
+$html=str_replace('</body>','<script src="js/farmaish.js?v=707"></script></body>',$html);
 $html=str_replace('<button data-panel="upload"','<button type="button" class="studio-link" id="fmOpen">♫ &nbsp; Listener requests <span id="fmBadge"></span></button><button data-panel="upload"',$html);
 // Prevent mixed cached Studio assets after deployment.
 foreach (['css/studio.css','data/catalog.js','js/studio.js','js/studio-cloud.js','js/kundali.js'] as $asset) {
-    $html=str_replace('src="'.$asset.'"','src="'.$asset.'?v=190"',$html);
-    $html=str_replace('href="'.$asset.'"','href="'.$asset.'?v=190"',$html);
+    $html=str_replace('src="'.$asset.'"','src="'.$asset.'?v=707"',$html);
+    $html=str_replace('href="'.$asset.'"','href="'.$asset.'?v=707"',$html);
 }
 header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');
