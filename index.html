@@ -28,7 +28,7 @@
   
   <link rel="stylesheet" href="css/nazariya.css?v=202" />
 <link rel="stylesheet" href="css/listening.css?v=191">
-<link rel="stylesheet" href="css/mehfil.css?v=707">
+<link rel="stylesheet" href="css/mehfil.css?v=808">
 <link rel="stylesheet" href="css/pehar.css?v=505">
 </head>
 <body data-theme="dark">
@@ -56,6 +56,7 @@
         <div class="side-label">LIBRARY</div>
         <button class="side-link selected" data-view="all"><span data-i="music"></span>All Songs <span class="side-count" id="allCount">1,316</span></button>
         <button class="side-link" data-view="favorites"><span data-i="heart"></span>Favorites <span class="side-count" id="favCount">0</span></button>
+        <button class="side-link" data-view="clips"><span data-i="audio"></span>A–B Clips</button>
         <button class="side-link" data-view="history"><span data-i="history"></span>History</button>
         <button class="side-link" data-view="playlists"><span data-i="list"></span>My Playlists</button>
         <div class="side-separator"></div>
@@ -120,7 +121,7 @@
         </details>
 
         <section class="songs-section panel" id="songsSection">
-          <div class="songs-heading"><div class="song-title-heading"><h2><span data-i="music"></span><span id="listTitle">All Songs</span></h2><span class="song-total" id="listCount">1,316 songs</span><span class="auto-tag" title="Genres and moods are preview guesses pending review">PREVIEW TAGS</span></div><div class="song-actions"><button id="saPlaylistBulkBtn" hidden class="button btn-outline smaller" data-action="playlist-add-songs" title="Select multiple songs">+ Add songs</button><button class="button btn-outline smaller" data-action="import"><span data-i="import"></span> Import</button><button class="button btn-outline smaller" data-action="new-playlist"><span data-i="plus"></span> Playlist</button><button class="round-btn" data-action="export" title="Export"><span data-i="more"></span></button><button class="round-btn module-toggle songlist-toggle" data-action="toggle-section" data-section="songs" aria-label="Fold song list" aria-expanded="true" title="Fold song list"><span data-i="chevron-down"></span></button></div></div>
+          <div class="songs-heading"><div class="song-title-heading"><h2><span data-i="music"></span><span id="listTitle">All Songs</span></h2><span class="song-total" id="listCount">1,316 songs</span><span class="auto-tag" title="Genres and moods are preview guesses pending review">PREVIEW TAGS</span></div><div class="song-actions"><button id="shareList8" hidden class="button btn-outline smaller" data-action="share-list"><span data-i="share"></span> Share playlist</button><button id="saPlaylistBulkBtn" hidden class="button btn-outline smaller" data-action="playlist-add-songs" title="Select multiple songs">+ Add songs</button><button class="button btn-outline smaller" data-action="import"><span data-i="import"></span> Import</button><button class="button btn-outline smaller" data-action="new-playlist"><span data-i="plus"></span> Playlist</button><button class="round-btn" data-action="export" title="Export"><span data-i="more"></span></button><button class="round-btn module-toggle songlist-toggle" data-action="toggle-section" data-section="songs" aria-label="Fold song list" aria-expanded="true" title="Fold song list"><span data-i="chevron-down"></span></button></div></div>
           <div class="table-scroll"><div class="table-header"><span>#</span><span>Title</span><span>Artist</span><span>Mood</span><span>Version</span><span>Duration</span><span>Actions</span></div><div class="song-table" id="songRows" aria-live="polite"></div></div>
           <div class="table-footer"><span id="showingLabel">Showing first 30 songs</span><div class="pagination"><button class="button btn-outline" id="loadMore" data-action="more">Show more songs <span data-i="chevron-down"></span></button></div></div>
         </section>
@@ -184,8 +185,8 @@
   <input type="file" id="importPicker" hidden accept=".json,application/json" />
   <audio id="audio" preload="metadata"></audio>
   <script src="data/catalog.js?v=171-artwork"></script><script src="data/media_sources.js"></script>
-  <script src="data/intelligence_catalog-v081.js"></script><script src="js/intelligence_engine-v081.js"></script><script src="js/download.js?v=19"></script><script src="js/app.js?v=707"></script>
-<script src="js/mehfil.js?v=707"></script>
+  <script src="data/intelligence_catalog-v081.js"></script><script src="js/intelligence_engine-v081.js"></script><script src="js/download.js?v=808"></script><script src="js/app.js?v=808"></script>
+<script src="js/mehfil.js?v=808"></script>
 <script src="js/pehar.js?v=505"></script>
-</body>
+<script src="js/practice-loop.js?v=808"></script></body>
 </html>

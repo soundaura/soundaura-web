@@ -25,6 +25,7 @@ function downloadBackup(){const payload={format:'SoundAura-library-backup',versi
 // A conservative union preserves songs in both libraries. Counters use max rather than sum
 // (the same play could be counted on both devices); local presentation prefs take precedence.
 function mergedState(remote,local){const r=normalizedMap(remote),l=normalizedMap(local),result={...r,...l};
+ result.clips=unique([...unique(l.clips,1500),...unique(r.clips,1500)],1500);
  result.favorites=unique([...unique(l.favorites,2500),...unique(r.favorites,2500)],1800);
  result.history=unique([...unique(l.history,100),...unique(r.history,100)],80);
  const lists=Object.create(null);for(const name of new Set([...Object.keys(normalizedMap(r.lists)),...Object.keys(normalizedMap(l.lists))])){
@@ -128,7 +129,7 @@ if(user&&sessionStorage.getItem('sa:migratePrompt')==='1'){
  sessionStorage.removeItem('sa:migratePrompt');
  let guest={};
  try{guest=JSON.parse(localStorage.getItem('soundaura-preview-v1')||'{}')||{}}catch{}
- if((guest.favorites?.length||Object.keys(guest.lists||{}).length||guest.history?.length)
+ if((guest.clips?.length||guest.favorites?.length||Object.keys(guest.lists||{}).length||guest.history?.length)
     &&confirm('Add guest playlists, favorites and history to this account? Your guest library stays on this device.')){
    const account=localSnapshot();
    const combined=mergedState(guest,account);

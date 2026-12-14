@@ -3,6 +3,7 @@
  'use strict';
  const $=id=>document.getElementById(id), root=document.documentElement;
  const songs=window.SOUNDAURA_CATALOG || [], byId=new Map(songs.map(s=>[s.id,s]));
+ document.addEventListener('sa-clip-added',e=>byId.set(e.detail.id,e.detail));
  const shelf=$('mfShelf'), home=$('mfHome'), artists=$('mfArtists');
  const fallback='assets/brand/default-cover.webp?v=505';
  const groups=new Map();
@@ -14,7 +15,9 @@
  }
  const names=Array.from(groups.keys()).sort((a,b)=>groups.get(b).length-groups.get(a).length);
  let mode='home',start=0,artist='';
+ let refreshed=null;
  function picks(){
+   if(refreshed)return refreshed;
    const recent=Array.from($('recentGrid').querySelectorAll('[data-id]'),el=>byId.get(el.dataset.id)).filter(Boolean);
    const seen=new Set(),result=[];
    for(const s of [...recent,...songs.filter(t=>t.art),...songs]){
@@ -61,7 +64,16 @@
    shelf.scrollLeft=oldX;
  }
  function change(next){mode=next;shelf.scrollLeft=0;render()}
- home.onclick=()=>change('home');artists.onclick=()=>change('artists');
+ home.onclick=()=>{
+   const old=shelf.firstElementChild?.dataset.id;
+   refreshed=null;
+   const list=picks();
+   for(let i=list.length-1;i>0;i--){
+     const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];
+   }
+   if(list.length>1&&list[0].id===old)list.push(list.shift());
+   refreshed=list;change('home');
+ };artists.onclick=()=>change('artists');
  const small=matchMedia('(max-width:650px)');
  small.addEventListener('change',render);
  new MutationObserver(()=>{if(mode==='home'&&shelf.scrollLeft<2)render()}).observe($('recentGrid'),{childList:true});
@@ -89,6 +101,16 @@
    window.dispatchEvent(new Event('sa-panels'));
    $('drawerBackdrop').classList.remove('show');
  }
+ const launch=document.querySelector('.sa-player-queue');
+ function syncLaunch(){
+   const phone=compact.matches;
+   launch.setAttribute('aria-controls',phone?'inspector':'modalShade');
+   launch.title=phone?'Queue & Now Playing':'Show queue';
+   launch.setAttribute('aria-label',launch.title);
+   launch.setAttribute('aria-expanded',String(phone?$('inspector').classList.contains('open'):$('modalShade').classList.contains('queue-dialog')));
+ }
+ new MutationObserver(syncLaunch).observe($('inspector'),{attributes:true,attributeFilter:['class']});
+ compact.addEventListener('change',syncLaunch);syncLaunch();
  compact.addEventListener('change',header);header();
  for(const button of document.querySelectorAll('.eh-tools button'))button.title=button.getAttribute('aria-label');
  function loopIcon(){

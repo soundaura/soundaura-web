@@ -69,19 +69,39 @@
   const size=parts.reduce((n,part)=>n+part.length,0);
   return new Blob([ascii('ID3'),new Uint8Array([version,0,0]),sizeBytes(size,4,7),...parts,input.slice(offset)],{type:'audio/mpeg'});
  }
+ async function clipWav(input,clip){
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+  try{
+   const pcm=await ctx.decodeAudioData(await input.arrayBuffer());
+   const rate=pcm.sampleRate,first=Math.round(clip.a*rate),last=Math.min(pcm.length,Math.round(clip.b*rate));
+   const n=last-first,channels=Math.min(2,pcm.numberOfChannels),bytes=n*channels*2;
+   if(n<=0||bytes>128*1024*1024)throw Error('Clip duration unsupported for WAV export');
+   const buffer=new ArrayBuffer(44+bytes),dv=new DataView(buffer);
+   const str=(i,t)=>Array.from(t).forEach((v,j)=>dv.setUint8(i+j,v.charCodeAt(0)));
+   str(0,'RIFF');dv.setUint32(4,36+bytes,true);str(8,'WAVEfmt ');dv.setUint32(16,16,true);
+   dv.setUint16(20,1,true);dv.setUint16(22,channels,true);dv.setUint32(24,rate,true);
+   dv.setUint32(28,rate*channels*2,true);dv.setUint16(32,channels*2,true);dv.setUint16(34,16,true);
+   str(36,'data');dv.setUint32(40,bytes,true);
+   for(let c=0;c<channels;c++){
+    const samples=pcm.getChannelData(c);
+    for(let i=0;i<n;i++)dv.setInt16(44+2*(i*channels+c),Math.round(Math.max(-1,Math.min(1,samples[first+i]))*32767),true);
+   }
+   return new Blob([buffer],{type:'audio/wav'});
+  }finally{ctx.close().catch(()=>{})}
+ }
  window.downloadSoundAuraSong=async(song,source,defaultCover)=>{
   let input=source;
   if(!(input instanceof Blob)){
    let response;
    if(source)try{response=await fetch(source);}catch{}
    if(!response?.ok&&window.SOUNDAURA_BOOTSTRAP){
-    response=await fetch('api/catalog-download.php?id='+encodeURIComponent(song.id));
+    response=await fetch('api/catalog-download.php?id='+encodeURIComponent(song.clip?.source||song.id));
    }
    if(!response?.ok)throw Error('Audio source unavailable');
    input=await response.blob();
   }
-  const url=URL.createObjectURL(await attachCover(input,song.art,defaultCover));
-  const link=document.createElement('a');link.href=url;link.download=song.file||song.title+'.mp3';
+  const url=URL.createObjectURL(song.clip?await clipWav(input,song.clip):await attachCover(input,song.art,defaultCover));
+  const link=document.createElement('a');link.href=url;link.download=song.clip?song.title.replace(/[\\/:*?"<>|]/g,"-")+".wav":song.file||song.title+'.mp3';
   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),120000);
  };
 })();

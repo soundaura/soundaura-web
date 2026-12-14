@@ -183,8 +183,6 @@ body .topbar .top-actions .sa-more-mobile{display:inline-grid!important;place-it
  html[data-nazariya=mehfil] body #songRows{grid-template-columns:repeat(auto-fill,minmax(min(43%,145px),1fr))}
  #queueEditor .queue-entry{display:grid;grid-template-columns:24px 36px minmax(0,1fr) 32px;gap:4px}
  #queueEditor .q-art{width:34px;height:34px}
- #queueEditor .queue-entry button:nth-of-type(2){grid-column:2}
- #queueEditor .queue-entry button:nth-of-type(3){justify-self:center}
  #queueEditor .queue-entry button{min-height:32px}
  #modalShade .sa-more-grid button{font-size:12px;gap:6px}
  .mf-tabs{justify-content:flex-start!important;overflow-x:auto}
@@ -214,3 +212,45 @@ body .topbar .top-actions .sa-more-mobile{display:inline-grid!important;place-it
 #modalShade .sa-share-site-preview img{width:100%;height:auto;aspect-ratio:1200/630;flex:none;object-fit:contain}
 #modalShade .sa-share-site-preview b{font-size:17px;line-height:1.45}
 @media(max-width:400px){.topbar .top-actions [data-action=share-site]{display:none!important}}
+
+/* Horizontal shelves allow both native horizontal panning and page scroll. */
+#auraCards,#auraCards .aura-pick,#auraCards .aura-pick-main,#mfShelf,#mfShelf button{touch-action:pan-x pan-y pinch-zoom!important;-webkit-overflow-scrolling:touch}
+#auraCards,#mfShelf{min-width:0;width:100%}
+#queueEditor .q-options{display:none}
+#queueEditor .q-actions{display:flex;align-items:center}
+#queueEditor .queue-caption{min-width:0}
+#queueEditor .queue-caption b,#queueEditor .queue-caption small{line-height:1.45}
+#shareList8[hidden]{display:none!important}
+.songs-heading .song-actions{flex-wrap:wrap;gap:6px}
+.songs-heading .song-actions #shareList8:not([hidden]){display:inline-flex!important;align-items:center;gap:5px}
+.sa-snapshot{overflow-wrap:anywhere;line-height:1.5}
+.sa-snapshot p{color:var(--sub);font-size:13px}
+.sa-snapshot input{width:100%}
+.sa-shared-list{max-height:42vh;overflow:auto;overscroll-behavior:contain}
+.sa-shared-list button{display:grid;grid-template-columns:42px minmax(0,1fr) 24px;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 4px;background:none;color:var(--text);border:0;border-bottom:1px solid var(--line);cursor:pointer}
+.sa-shared-list button:hover{background:var(--panel2)}
+.sa-shared-list img{width:42px;height:42px;object-fit:cover;border-radius:9px}
+.sa-shared-list small{display:block;color:var(--sub)}
+.sa-shared-list svg{width:19px;fill:var(--teal)}
+#speedPanel.open{max-height:calc(100vh - var(--bottom) - 25px)!important;overflow-y:auto!important}
+.sa-save-ab{width:100%;margin-top:9px}
+.sa-save-ab:disabled{opacity:.45;cursor:default}
+@media(max-width:750px),(max-height:600px) and (orientation:landscape) and (pointer:coarse){
+ #inspector.open{display:flex!important;flex-direction:column;overflow-y:auto!important;overscroll-behavior:contain;pointer-events:auto;visibility:visible;transform:translateX(0)!important;z-index:38!important}
+ #inspector.open>.panel{flex-shrink:0}
+ #modalShade.queue-dialog .modal-body{padding:6px 10px}
+ #modalShade.queue-dialog .modal-footer{display:flex;flex-wrap:wrap;gap:6px;padding:12px}
+ #modalShade.queue-dialog .modal-footer button{font-size:12px;padding:8px;flex:1;white-space:normal}
+ #queueEditor .queue-entry{display:grid;grid-template-columns:21px 36px minmax(0,1fr) 34px 32px;align-items:center;gap:4px;padding:9px 0;content-visibility:visible}
+ #queueEditor .queue-entry .drag-grip{width:21px;font-size:20px}
+ #queueEditor .queue-entry button{width:100%;min-height:38px;justify-self:stretch;grid-column:auto}
+ #queueEditor .queue-entry .q-options{display:grid;place-items:center;grid-column:5}
+ #queueEditor .q-options svg{width:19px;height:19px;stroke:currentColor;fill:currentColor}
+ #queueEditor .queue-entry .q-actions{display:none;grid-column:2/-1;justify-self:end;background:var(--panel2);border-radius:12px;padding:0 7px}
+ #queueEditor .queue-entry.editing .q-actions{display:flex}
+ #queueEditor .queue-entry .q-actions button{width:46px;font-size:18px}
+ #queueEditor .queue-entry .q-actions [data-action=queue-remove]{color:#ff91a8}
+ #queueEditor .queue-entry:not(.editing) .queue-caption{overflow:hidden}
+ #queueEditor .queue-entry .queue-caption b{font-size:13px}
+ #queueEditor .queue-entry .queue-caption small{font-size:11px}
+}
