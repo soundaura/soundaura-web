@@ -22,7 +22,7 @@ $html=str_replace('</body>','<script src="js/farmaish.js?v=707"></script></body>
 $html=str_replace('<button data-panel="upload"','<button type="button" class="studio-link" id="fmOpen">♫ &nbsp; Listener requests <span id="fmBadge"></span></button><button data-panel="upload"',$html);
 // Prevent mixed cached Studio assets after deployment.
 foreach (['css/studio.css','data/catalog.js','js/studio.js','js/studio-cloud.js','js/kundali.js'] as $asset) {
-    $html=str_replace('src="'.$asset.'"','src="'.$asset.'?v=707"',$html);
+    $html=str_replace('src="'.$asset.'"','src="'.$asset.'?v=dbc6d873bb15cd"',$html);
     $html=str_replace('href="'.$asset.'"','href="'.$asset.'?v=707"',$html);
 }
 header('X-Content-Type-Options: nosniff');

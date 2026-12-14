@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "derived-not-live-verified",
-  "total": 1316,
+  "total": 1360,
   "sources": [
     {
       "songId": "cdb9700c02c2f3",
@@ -10529,6 +10529,358 @@
       "filename": "Zoobi Doobi - Sonu Nigam.mp3",
       "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-07/main/Zoobi%20Doobi%20-%20Sonu%20Nigam.mp3",
       "sha256": "aec01ecdb8b76b58338211f487f6a1112086b349d3fbb1e66d9ec3f3b0be2b98",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "b43b4f78495239",
+      "volume": "soundaura-volumes-01",
+      "filename": "Ek-Mulaqat-Zaroori-Hai-Sanam-Lyrical-Video-Sirf-Tu-b43b4f78495239.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-01/main/Ek-Mulaqat-Zaroori-Hai-Sanam-Lyrical-Video-Sirf-Tu-b43b4f78495239.mp3",
+      "sha256": "b43b4f7849523952842b15e59140b664a9a0121f0047fbbbb53d2a95be810dc5",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "00b3e4e3229b77",
+      "volume": "soundaura-volumes-09",
+      "filename": "Barsaat-Ke-Mausam-Mein-Lyrics-Kumar-Sanu-Roop-Kuma-00b3e4e3229b77.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-09/main/Barsaat-Ke-Mausam-Mein-Lyrics-Kumar-Sanu-Roop-Kuma-00b3e4e3229b77.mp3",
+      "sha256": "00b3e4e3229b7798669b12e00a2460319fad17907dc2a58543103e2294a34419",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "779ccaf46a341c",
+      "volume": "soundaura-volumes-04",
+      "filename": "Mera-Dil-Bhi-Kitna-Pagal-Hai-Kumar-Sanu-Alka-Yagni-779ccaf46a341c.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-04/main/Mera-Dil-Bhi-Kitna-Pagal-Hai-Kumar-Sanu-Alka-Yagni-779ccaf46a341c.mp3",
+      "sha256": "779ccaf46a341ccd97a544d38e5e0fd3b791b70ccc0f6a25146d02bc4cc34444",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "065a5f22a3d878",
+      "volume": "soundaura-volumes-06",
+      "filename": "Teri-Umeed-Tera-Intezaar-Karte-Hain-Deewana-Rishi--065a5f22a3d878.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-06/main/Teri-Umeed-Tera-Intezaar-Karte-Hain-Deewana-Rishi--065a5f22a3d878.mp3",
+      "sha256": "065a5f22a3d8783006c92a38fbf8b51aeec017c42e061ff421b0bc19d512f3c3",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "5b91dbdabbe04d",
+      "volume": "soundaura-volumes-02",
+      "filename": "Ghar-Se-Nikalte-Hi-Full-Video-Song-Papa-Kehte-Hain-5b91dbdabbe04d.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-02/main/Ghar-Se-Nikalte-Hi-Full-Video-Song-Papa-Kehte-Hain-5b91dbdabbe04d.mp3",
+      "sha256": "5b91dbdabbe04d40c95e9d8069ae9347be1222b68bccd3cfd5ec7aad9a3ccc53",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "1bd5f196be73d6",
+      "volume": "soundaura-volumes-03",
+      "filename": "Hamen-Jab-Se-Mohabbat-Lyrical-Border-Akshaye-Khann-1bd5f196be73d6.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-03/main/Hamen-Jab-Se-Mohabbat-Lyrical-Border-Akshaye-Khann-1bd5f196be73d6.mp3",
+      "sha256": "1bd5f196be73d6fac9ee9045213450914ab8e2e2e5fe0910527c9cfed8da2719",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "a135240695d781",
+      "volume": "soundaura-volumes-08",
+      "filename": "Chaiyya-Chaiyya-Dil-Se-Shah-Rukh-Khan-Malaika-Aror-a135240695d781.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-08/main/Chaiyya-Chaiyya-Dil-Se-Shah-Rukh-Khan-Malaika-Aror-a135240695d781.mp3",
+      "sha256": "a135240695d781d8032b433ae5913d9932c6724b358428596b6a9f9f672a8e6a",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "0b972a9ad1ffc6",
+      "volume": "soundaura-volumes-07",
+      "filename": "Sochenge-Tumhe-Pyar-Lyrical-Deewana-RishiKapoor-Di-0b972a9ad1ffc6.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-07/main/Sochenge-Tumhe-Pyar-Lyrical-Deewana-RishiKapoor-Di-0b972a9ad1ffc6.mp3",
+      "sha256": "0b972a9ad1ffc6d9cfc3ca108c2bde5c36606cc0752bf38c4cf52803f9393175",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "259923fa7bed0c",
+      "volume": "soundaura-volumes-05",
+      "filename": "track-259923fa7bed0c.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-05/main/track-259923fa7bed0c.mp3",
+      "sha256": "259923fa7bed0c3d88f28d7d0b81b4d8402e3397becb0ffab217eba60bd14b82",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "81777e26f9cc20",
+      "volume": "soundaura-volumes-08",
+      "filename": "Dil-Se-Re-A-R-Rahman-Shahrukh-Khan-Manisha-Koirala-81777e26f9cc20.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-08/main/Dil-Se-Re-A-R-Rahman-Shahrukh-Khan-Manisha-Koirala-81777e26f9cc20.mp3",
+      "sha256": "81777e26f9cc20070b1eb1056cea032c4a2332895f18265d847566bc18c38d6e",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "dec053479fee3c",
+      "volume": "soundaura-volumes-07",
+      "filename": "Do-Dil-Mil-Rahe-Hain-Magar-Chupke-Chupke-Kumar-San-dec053479fee3c.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-07/main/Do-Dil-Mil-Rahe-Hain-Magar-Chupke-Chupke-Kumar-San-dec053479fee3c.mp3",
+      "sha256": "dec053479fee3cf1d7d90155ee7a796c37829611740f9665dbe302c99bb63221",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "66708331fd1209",
+      "volume": "soundaura-volumes-05",
+      "filename": "Deva-Shree-Ganesha-Lyrics-Ajay-Atul-Agneepath-Full-66708331fd1209.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-05/main/Deva-Shree-Ganesha-Lyrics-Ajay-Atul-Agneepath-Full-66708331fd1209.mp3",
+      "sha256": "66708331fd12097826d7f3eec019c831f65d86038a703ae1db6037a4fe70098f",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "649300629668f3",
+      "volume": "soundaura-volumes-03",
+      "filename": "Saude-bazi-full-song-lyrics-Javed-Ali-movie-Aakros-649300629668f3.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-03/main/Saude-bazi-full-song-lyrics-Javed-Ali-movie-Aakros-649300629668f3.mp3",
+      "sha256": "649300629668f3ae7dbcb9d6be6548184992748526a9a5c2fd4f469d8e9d44e4",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "4a00957972086e",
+      "volume": "soundaura-volumes-02",
+      "filename": "Tu-Mere-Saamne-Song-Darr-Shah-Rukh-Khan-Juhi-Chawl-4a00957972086e.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-02/main/Tu-Mere-Saamne-Song-Darr-Shah-Rukh-Khan-Juhi-Chawl-4a00957972086e.mp3",
+      "sha256": "4a00957972086efb00980921e674a4898b407f2bd00654c3770ae6d6e57e2bf2",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "101a684e190ffd",
+      "volume": "soundaura-volumes-06",
+      "filename": "Zara-Tasveer-Se-Tu-Nikal-Ke-Samne-Aa-Meri-Mehbooba-101a684e190ffd.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-06/main/Zara-Tasveer-Se-Tu-Nikal-Ke-Samne-Aa-Meri-Mehbooba-101a684e190ffd.mp3",
+      "sha256": "101a684e190ffd5ea99817bacf5cc0c00a23b6adb45df1e720bc4b13f6eaa1e7",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "2b2c818958a85d",
+      "volume": "soundaura-volumes-04",
+      "filename": "KK-Beetein-Lamhein-Slowed-to-perfection-Reverbed-2b2c818958a85d.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-04/main/KK-Beetein-Lamhein-Slowed-to-perfection-Reverbed-2b2c818958a85d.mp3",
+      "sha256": "2b2c818958a85dd75201b699e0d6a9235659c38025e01e76ae5f4fb8d0397ebb",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "3a4729d61defec",
+      "volume": "soundaura-volumes-09",
+      "filename": "Pee-Loon-Slowed-Reverb-3a4729d61defec.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-09/main/Pee-Loon-Slowed-Reverb-3a4729d61defec.mp3",
+      "sha256": "3a4729d61defec7d8a4d3abbc8e669310cb9a8084e026a7ceae9db5144f45e83",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "5d54f23e75a8df",
+      "volume": "soundaura-volumes-01",
+      "filename": "Mujhe-Raat-Din-Bas-Lyrical-Video-Sangharsh-Sonu-Ni-5d54f23e75a8df.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-01/main/Mujhe-Raat-Din-Bas-Lyrical-Video-Sangharsh-Sonu-Ni-5d54f23e75a8df.mp3",
+      "sha256": "5d54f23e75a8df95369411fe17c414548321cd258e7489ca9bcdc67064783235",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "43fe3db4da99ae",
+      "volume": "soundaura-volumes-08",
+      "filename": "Ae-Kash-Ke-Hum-Lyric-Video-Kabhi-Haan-Kabhi-Naa-SR-43fe3db4da99ae.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-08/main/Ae-Kash-Ke-Hum-Lyric-Video-Kabhi-Haan-Kabhi-Naa-SR-43fe3db4da99ae.mp3",
+      "sha256": "43fe3db4da99ae0fd4fd42eace1efa504a8c63ea5bdd1b6fa3684e88e175b3b0",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "0e7e023c63b9e7",
+      "volume": "soundaura-volumes-07",
+      "filename": "LYRICAL-Main-Agar-Kahoon-Om-Shanti-Om-Shahrukh-Kha-0e7e023c63b9e7.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-07/main/LYRICAL-Main-Agar-Kahoon-Om-Shanti-Om-Shahrukh-Kha-0e7e023c63b9e7.mp3",
+      "sha256": "0e7e023c63b9e76621e5a25469d84e6605f6dc22b6f74f50cce294aed892d2d6",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "849f79f4174362",
+      "volume": "soundaura-volumes-05",
+      "filename": "Khuda-Bhi-Lyrics-Mohit-Chuahan-Tony-Kakkar-Manoj-M-849f79f4174362.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-05/main/Khuda-Bhi-Lyrics-Mohit-Chuahan-Tony-Kakkar-Manoj-M-849f79f4174362.mp3",
+      "sha256": "849f79f41743629377d8d029ceb4ecf44057ecfa0d11efe028d4cbacf5ea47ab",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "b23d29e3dc4b77",
+      "volume": "soundaura-volumes-02",
+      "filename": "Tum-Tak-Lyrical-Video-Raanjhanaa-Dhanush-Sonam-Kap-b23d29e3dc4b77.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-02/main/Tum-Tak-Lyrical-Video-Raanjhanaa-Dhanush-Sonam-Kap-b23d29e3dc4b77.mp3",
+      "sha256": "b23d29e3dc4b778c35eceb2c93c61c3f2dacbf43b5f33713f59a3a5b62d1224b",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "07967562b1a37b",
+      "volume": "soundaura-volumes-03",
+      "filename": "Dil-Le-Gayee-07967562b1a37b.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-03/main/Dil-Le-Gayee-07967562b1a37b.mp3",
+      "sha256": "07967562b1a37bf387147e0f05aece48244697ea438758b4954c294c068a2390",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "e83e550ab418b2",
+      "volume": "soundaura-volumes-06",
+      "filename": "Zindagi-Aa-Raha-Hoon-Main-Full-Song-with-LYRICS-At-e83e550ab418b2.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-06/main/Zindagi-Aa-Raha-Hoon-Main-Full-Song-with-LYRICS-At-e83e550ab418b2.mp3",
+      "sha256": "e83e550ab418b2aa7217ccf021f5c416f5a592f254b56170b6363995f2039a33",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "bae497e740840f",
+      "volume": "soundaura-volumes-04",
+      "filename": "Aankhon-se-Tune-ye-kya-keh-diya-bae497e740840f.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-04/main/Aankhon-se-Tune-ye-kya-keh-diya-bae497e740840f.mp3",
+      "sha256": "bae497e740840f0f2be9d9e06e9b2a064f493edeb77064d219b206a1b2b09755",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "b08c83f4abb36d",
+      "volume": "soundaura-volumes-09",
+      "filename": "Jiya-Dhadak-Dhadak-Jaye-Kalyug-Rahat-Fateh-Ali-Kha-b08c83f4abb36d.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-09/main/Jiya-Dhadak-Dhadak-Jaye-Kalyug-Rahat-Fateh-Ali-Kha-b08c83f4abb36d.mp3",
+      "sha256": "b08c83f4abb36db98c3c215343b53632907361e740d63d9e7fdbe8c01bd7b33a",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "ab0508aabe0d45",
+      "volume": "soundaura-volumes-01",
+      "filename": "O-Meri-Laila-Slowed-Reverb-Laila-Majnu-Lofi-songs--ab0508aabe0d45.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-01/main/O-Meri-Laila-Slowed-Reverb-Laila-Majnu-Lofi-songs--ab0508aabe0d45.mp3",
+      "sha256": "ab0508aabe0d45c7a633332987af6e06f06d25150f854846682ff67a3d6d0051",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "3dd6d719e81bd9",
+      "volume": "soundaura-volumes-03",
+      "filename": "ajab-si-shah-rukh-khan-deepika-padukone-k-k-slowed-3dd6d719e81bd9.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-03/main/ajab-si-shah-rukh-khan-deepika-padukone-k-k-slowed-3dd6d719e81bd9.mp3",
+      "sha256": "3dd6d719e81bd9b511fd3f8887e2326abbc15f619ea0fe7b67e86869f6b059e4",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "aa1311efdd50ac",
+      "volume": "soundaura-volumes-02",
+      "filename": "Pritam-KK-Mat-Aazma-Re-Lyrics-aa1311efdd50ac.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-02/main/Pritam-KK-Mat-Aazma-Re-Lyrics-aa1311efdd50ac.mp3",
+      "sha256": "aa1311efdd50ac5eaf99f2447ee8df4395fc0d13a171c81eda6e0c460405159a",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "a43a9613b9a390",
+      "volume": "soundaura-volumes-05",
+      "filename": "Raanjhanaa-Lyrical-Video-Dhanush-Sonam-Kapoor-A-R--a43a9613b9a390.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-05/main/Raanjhanaa-Lyrical-Video-Dhanush-Sonam-Kapoor-A-R--a43a9613b9a390.mp3",
+      "sha256": "a43a9613b9a3907c089943763d1de966e9d645ed10ae919f8bd388d388d8f440",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "588ca4c90b6f39",
+      "volume": "soundaura-volumes-07",
+      "filename": "Jaadu-Teri-Nazar-slow-reverb-Darr-1993-Slow-Sympho-588ca4c90b6f39.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-07/main/Jaadu-Teri-Nazar-slow-reverb-Darr-1993-Slow-Sympho-588ca4c90b6f39.mp3",
+      "sha256": "588ca4c90b6f39da9baa4954cf9698c6bfe4727259a11d75b4d43046566fdf1a",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "07e8f88ba23b8d",
+      "volume": "soundaura-volumes-08",
+      "filename": "Chahunga-Main-Tujhe-Hardam-Satyajeet-Jena-Official-07e8f88ba23b8d.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-08/main/Chahunga-Main-Tujhe-Hardam-Satyajeet-Jena-Official-07e8f88ba23b8d.mp3",
+      "sha256": "07e8f88ba23b8d0111548f673e6b6229d3fea9ca1b12a13590f38bc4afcefb30",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "2e42439e3bd4e9",
+      "volume": "soundaura-volumes-06",
+      "filename": "Sadi-Gali-Full-Song-Nautanki-Saala-Ayushmann-Khurr-2e42439e3bd4e9.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-06/main/Sadi-Gali-Full-Song-Nautanki-Saala-Ayushmann-Khurr-2e42439e3bd4e9.mp3",
+      "sha256": "2e42439e3bd4e9b99d0c2118c1c6d683ce963b49fc7b8244becfa33592643a91",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "b387120c0b6f8e",
+      "volume": "soundaura-volumes-04",
+      "filename": "Kahan-Tak-Yeh-Man-Ko-Andhere-Kishore-Kumar-Baton-B-b387120c0b6f8e.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-04/main/Kahan-Tak-Yeh-Man-Ko-Andhere-Kishore-Kumar-Baton-B-b387120c0b6f8e.mp3",
+      "sha256": "b387120c0b6f8e29b72ce7d9e2abbad07d9ed73b22643e1b3f077a67f76ec1dd",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "92e700db9184f5",
+      "volume": "soundaura-volumes-09",
+      "filename": "Mera-Chand-Mujhe-Aaya-Hai-Nazar-Mr-Aashiq-Kumar-Sa-92e700db9184f5.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-09/main/Mera-Chand-Mujhe-Aaya-Hai-Nazar-Mr-Aashiq-Kumar-Sa-92e700db9184f5.mp3",
+      "sha256": "92e700db9184f5a4e81aebe5ae274c300f950af9d417c53e1b16f354c468580a",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "24f20995683dc1",
+      "volume": "soundaura-volumes-01",
+      "filename": "Dil-Main-Aag-Lagaye-Lyrical-Video-Alag-Alag-Kishor-24f20995683dc1.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-01/main/Dil-Main-Aag-Lagaye-Lyrical-Video-Alag-Alag-Kishor-24f20995683dc1.mp3",
+      "sha256": "24f20995683dc1006cc34c40dc408425c8d6d74c461b00a74781e75547dca586",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "28ad00b5d90b76",
+      "volume": "soundaura-volumes-03",
+      "filename": "Gali-Mein-Chand-Lyrical-Alka-Yagnik-Zakhm-Ajay-Dev-28ad00b5d90b76.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-03/main/Gali-Mein-Chand-Lyrical-Alka-Yagnik-Zakhm-Ajay-Dev-28ad00b5d90b76.mp3",
+      "sha256": "28ad00b5d90b76b804abbfbc876a40fef0d434d7f6d83f30625275636d07ccec",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "04afc442629c71",
+      "volume": "soundaura-volumes-02",
+      "filename": "HIGH-HEELS-TE-NACHCHE-Lyrical-Video-Song-KI-KA-Mee-04afc442629c71.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-02/main/HIGH-HEELS-TE-NACHCHE-Lyrical-Video-Song-KI-KA-Mee-04afc442629c71.mp3",
+      "sha256": "04afc442629c715fba3242ec4fec9d7f440edb02a275edb0800f6bba387fa6c5",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "0d9a65c4aeb83a",
+      "volume": "soundaura-volumes-07",
+      "filename": "Lyrical-Kabira-Yeh-Jawaani-Hai-Deewani-Ranbir-Kapo-0d9a65c4aeb83a.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-07/main/Lyrical-Kabira-Yeh-Jawaani-Hai-Deewani-Ranbir-Kapo-0d9a65c4aeb83a.mp3",
+      "sha256": "0d9a65c4aeb83a72f33dcc0df9cc404e95f64f4efee0dae0e36b627a08890c30",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "aff956aa53bd68",
+      "volume": "soundaura-volumes-05",
+      "filename": "Ik-Raasta-Hai-Zindagi-Full-Song-Kaala-Patthar-Shas-aff956aa53bd68.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-05/main/Ik-Raasta-Hai-Zindagi-Full-Song-Kaala-Patthar-Shas-aff956aa53bd68.mp3",
+      "sha256": "aff956aa53bd685041267a89fa79f5ad3cd324124d39a7a8859364422789ea5e",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "861c3e1ff113a3",
+      "volume": "soundaura-volumes-08",
+      "filename": "Jabra-Fan-Song-Shah-Rukh-Khan-Nakash-Aziz-Vishal-a-861c3e1ff113a3.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-08/main/Jabra-Fan-Song-Shah-Rukh-Khan-Nakash-Aziz-Vishal-a-861c3e1ff113a3.mp3",
+      "sha256": "861c3e1ff113a318d5c5eaccb38cd765f9ce92ea7333be07f67789fd4edc88e6",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "0b5acde7ec45da",
+      "volume": "soundaura-volumes-06",
+      "filename": "Jane-Kyun-Log-Lyrical-Video-Dil-Chahta-Hai-Udit-Na-0b5acde7ec45da.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-06/main/Jane-Kyun-Log-Lyrical-Video-Dil-Chahta-Hai-Udit-Na-0b5acde7ec45da.mp3",
+      "sha256": "0b5acde7ec45da2e09ee64d238a1d25eda515d8ded34b57b22508b2ebf8920d3",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "de08fcd702aed4",
+      "volume": "soundaura-volumes-04",
+      "filename": "Zindagi-Aa-Raha-Hoon-Main-Full-Song-Mashaal-Anil-K-de08fcd702aed4.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-04/main/Zindagi-Aa-Raha-Hoon-Main-Full-Song-Mashaal-Anil-K-de08fcd702aed4.mp3",
+      "sha256": "de08fcd702aed413ec587d8eaf4fc5db4e4b9fbf301488d81a5a45ffb1a70ed0",
+      "availability": "not-live-verified"
+    },
+    {
+      "songId": "dbc6d873bb15cd",
+      "volume": "soundaura-volumes-09",
+      "filename": "Theme-song-bollywood-Anwar-movie-dbc6d873bb15cd.mp3",
+      "rawUrl": "https://raw.githubusercontent.com/soundaura/soundaura-volumes-09/main/Theme-song-bollywood-Anwar-movie-dbc6d873bb15cd.mp3",
+      "sha256": "dbc6d873bb15cde5e8a7563ef67dffde4598430d112114bfbb91c95f8d0b47dd",
       "availability": "not-live-verified"
     }
   ]
