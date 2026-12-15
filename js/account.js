@@ -55,7 +55,7 @@ function render(){status('');$('saAuthTitle').textContent=user?'My Aura — '+us
  if(!boot.configured){$('saAuthContent').innerHTML='<p>SoundAura accounts are temporarily unavailable. Guest playback is available.</p>';return}
  if(user){
    if(conflict){$('saAuthContent').innerHTML=`<p><b>${escapeHTML(user.display_name)}</b> · Cloud version conflict</p><p>Your current browser snapshot and the saved cloud copy are different. Nothing has been overwritten.</p><div class="sa-conflict-summaries"><p><b>This browser (revision ${rev}):</b><br>${escapeHTML(summary(localSnapshot()))}</p><p><b>Saved online (revision ${conflict.revision}):</b><br>${escapeHTML(summary(conflict.state))}</p></div><p class="sa-auth-hint">Merging keeps songs from both favorite/playlist lists; previously removed items might reappear. This browser's layout and EQ preferences win. Download a local backup first.</p><div class="sa-auth-actions"><button type="button" data-sa="backup">Download local backup</button><button type="button" data-sa="merge">Merge &amp; save</button><button type="button" data-sa="restore">Use cloud version</button><button type="button" data-sa="refresh-conflict">Refresh comparison</button></div><p class="sa-auth-hint">You can close this dialog and keep listening. No auto-save will overwrite the cloud while this conflict is unresolved.</p>`;return}
-   $('saAuthContent').innerHTML=`<p><b>${escapeHTML(user.display_name)}</b><br><small>${escapeHTML(user.email)} · ${escapeHTML(user.role==='owner'?'Owner':'Listener')}</small></p><p>Your account saves favourites, playlists and listening progress.</p><label class="sa-analytics-optin"><input id="saAnalyticsOptIn" type="checkbox" ${analyticsConsent()?'checked':''}> Include listening counts in account sync (optional)</label><label class="sa-analytics-optin"><input id="insights9" type="checkbox" ${localStorage.getItem('sa9-insights-'+user.id)==='yes'?'checked':''}> Share listening totals with SoundAura (optional). Song, local hour, 15-second sections and listening time. No name or searches. Turn off to stop future reports.</label><p id="saSyncState">${paused?'Sync paused; review conflict to continue.':(!navigator.onLine?'Offline · changes will sync when connected.':dirty||pending||sessionStorage.getItem(pendingKey)==='1'?'Changes waiting to sync.':'Saved online · revision '+rev)}</p><div class="sa-auth-actions"><button type="button" data-sa="sync">Sync now</button><button type="button" data-sa="backup">Download local backup</button><button type="button" data-sa="restore">Restore cloud copy</button><button type="button" data-sa="password">Change password</button><button type="button" data-sa="logout">Sign out</button></div>${user.role==='owner'?'<p><a href="studio.php" target="_blank" rel="noopener noreferrer">Open Owner Studio →</a></p>':''}<p class="sa-auth-hint">MP3 files are not uploaded by account sync.</p>`;return;
+   $('saAuthContent').innerHTML=`<p><b>${escapeHTML(user.display_name)}</b><br><small>${escapeHTML(user.email)} · ${escapeHTML(user.role==='owner'?'Owner':'Listener')}</small></p><p>Your account saves favourites, playlists and listening progress.</p>${coverPrefs()}<p id="saSyncState">${paused?'Sync paused; review conflict to continue.':(!navigator.onLine?'Offline · changes will sync when connected.':dirty||pending||sessionStorage.getItem(pendingKey)==='1'?'Changes waiting to sync.':'Saved online · revision '+rev)}</p><div class="sa-auth-actions"><button type="button" data-sa="sync">Sync now</button><button type="button" data-sa="backup">Download local backup</button><button type="button" data-sa="restore">Restore cloud copy</button><button type="button" data-sa="password">Change password</button><button type="button" data-sa="logout">Sign out</button></div>${user.role==='owner'?'<p><a href="studio.php" target="_blank" rel="noopener noreferrer">Open Owner Studio →</a></p>':''}<p class="sa-auth-hint">MP3 files are not uploaded by account sync.</p>`;return;
  }
  $('saAuthContent').innerHTML='<div class="sa-auth-tabs"><button type="button" data-sa="tab-login" class="active">Sign in</button><button type="button" data-sa="tab-register">Create account</button></div><form id="saAccountForm"><div id="saNameWrap" hidden><label>Display name<input name="display_name" autocomplete="nickname" maxlength="80"></label></div><label>Email<input required type="email" name="email" autocomplete="email" maxlength="190"></label><label>Password<input required type="password" name="password" minlength="12" maxlength="200" autocomplete="current-password"></label><button type="submit" class="sa-submit">Sign in</button></form><p class="sa-auth-hint">Save your favourites and playlists.</p>';
  const registrationOpen=boot.registrationMode==='open';
@@ -65,10 +65,33 @@ function render(){status('');$('saAuthTitle').textContent=user?'My Aura — '+us
  form.addEventListener('submit',async e=>{e.preventDefault();if(mode==='register'&&boot.registrationMode==='owner'){status('Please ask the owner to create your account in Studio.',true);return}
   const btn=form.querySelector('.sa-submit');btn.disabled=true;status(mode==='register'?'Creating your account…':'Signing in…');try{const data={email:form.elements.email.value,password:form.elements.password.value};if(mode==='register')data.display_name=form.elements.display_name.value;await request(mode,data);sessionStorage.setItem('sa:migratePrompt','1');location.href='index.php';}catch(err){status(err.message,true);btn.disabled=false}});
 }
-ui.addEventListener('change',e=>{if(e.target?.id==='insights9'&&user){localStorage.setItem('sa9-insights-'+user.id,e.target.checked?'yes':'no');if(!e.target.checked)document.dispatchEvent(new Event('sa9-stop'));return}if(e.target?.id==='saAnalyticsOptIn'){
- localStorage.setItem(consentKey,e.target.checked?'yes':'no');
- if(user){schedule();status(e.target.checked?'Detailed listening counts will be included in the next sync.':'Detailed listening counts will not be sent in the next sync.');}
-}});
+function coverPrefs(){
+ const a=localStorage.getItem(consentKey), b=localStorage.getItem('sa9-insights-'+user.id);
+ const pending=a===null||b===null;
+ return '<div id="artPrefs"><b>Optional listening settings</b>'+
+ '<label class="sa-analytics-optin"><input id="saAnalyticsOptIn" type="checkbox" '+(a===null||a==='yes'?'checked':'')+'> Sync listening counts to my account</label>'+
+ '<label class="sa-analytics-optin"><input id="insights9" type="checkbox" '+(b===null||b==='yes'?'checked':'')+'> Share totals with the owner (song, local hour, 15-second sections and time listened). No names or search text.</label>'+
+ (pending?'<small>New options are suggested only. Save to activate them on this browser.</small><div class="sa-auth-actions"><button type="button" id="saveListening">Save choices</button><button type="button" id="disableListening">Turn both off</button></div>':'<small>Changes apply on this browser. Turn off to stop future reports.</small>')+'</div>';
+}
+function saveCoverPrefs(off){
+ const counts=!off&&$('saAnalyticsOptIn').checked, totals=!off&&$('insights9').checked;
+ localStorage.setItem(consentKey,counts?'yes':'no');
+ localStorage.setItem('sa9-insights-'+user.id,totals?'yes':'no');
+ if(!totals)document.dispatchEvent(new Event('sa9-stop'));
+ schedule();$('artPrefs').outerHTML=coverPrefs();status('Listening preferences saved.');
+}
+ui.addEventListener('click',ev=>{
+ if(user&&['saveListening','disableListening'].includes(ev.target.id))saveCoverPrefs(ev.target.id==='disableListening');
+});
+ui.addEventListener('change',ev=>{
+ if(!user||!['saAnalyticsOptIn','insights9'].includes(ev.target.id))return;
+ if(!$('saveListening'))return saveCoverPrefs(false);
+ if(!ev.target.checked){
+  localStorage.setItem(ev.target.id==='insights9'?'sa9-insights-'+user.id:consentKey,'no');
+  if(ev.target.id==='insights9')document.dispatchEvent(new Event('sa9-stop'));
+  schedule();
+ }
+});
 function open(){render();ui.hidden=false}
 async function getConflict(){try{const r=await request('state');conflict={state:normalizedMap(r.state),revision:Number(r.revision)||0};paused=true;clearTimeout(timer);open();status('Choose how to reconcile these versions.',true)}catch(e){paused=true;status('Could not read latest cloud copy: '+e.message,true)}}
 async function restoreCloud(){if(!user)return;try{const result=await request('state');if(!result.state){status('No cloud copy has been saved yet.');return}
