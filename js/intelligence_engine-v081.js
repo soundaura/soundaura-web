@@ -81,6 +81,7 @@
      }
      // Don't let provisional unknown tracks swamp curated contextual mixes.
      if(tset.size===0&&mode==='For You')score-=4;
+     if(context.personal9&&mode!=='Surprise')score+=context.personal9(t,reasons)*(mode==='For You'?1:.45);
      const label=reasons.length?Array.from(new Set(reasons)).slice(0,3).join(' · '):(mode==='Surprise'?'Unexpected library pick':mode==='Rediscover'?'A forgotten corner':'A little variety');
      ranked.push({id:t.id,score,reason:label,workKey:workKey(t),artist:a,genre:genre||'Unclassified',sourceStatus:data.record.researchStatus||'NOT_WEB_RESEARCHED'});
    }

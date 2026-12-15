@@ -20,7 +20,7 @@
    if(refreshed)return refreshed;
    const recent=Array.from($('recentGrid').querySelectorAll('[data-id]'),el=>byId.get(el.dataset.id)).filter(Boolean);
    const seen=new Set(),result=[];
-   for(const s of [...recent,...songs.filter(t=>t.art),...songs]){
+   for(const s of [...(window.saForYou9?.()||[]),...recent,...songs.filter(t=>t.art),...songs]){
      const key=s.art||s.title;
      if(!seen.has(key)){seen.add(key); result.push(s);}
    }
@@ -54,6 +54,7 @@
      img.src=s.art||fallback;
      title.textContent=group?item:s.title;sub.textContent=group?group.length+' tracks':s.artist;
      b.title=title.textContent+' · '+sub.textContent;b.append(img,title,sub);
+     if(group)b.dataset.artist9=item;
      if(group)b.onclick=()=>{artist=item;change('artist')};
      else {b.dataset.action='play-song';b.dataset.id=s.id;}
      shelf.append(b);
@@ -68,9 +69,8 @@
    const old=shelf.firstElementChild?.dataset.id;
    refreshed=null;
    const list=picks();
-   for(let i=list.length-1;i>0;i--){
-     const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];
-   }
+   // Keep the personalised ranking. Rotate a few leading candidates on refresh.
+   if(list.length>4)list.splice(6,0,...list.splice(0,1+Math.floor(Math.random()*3)));
    if(list.length>1&&list[0].id===old)list.push(list.shift());
    refreshed=list;change('home');
  };artists.onclick=()=>change('artists');

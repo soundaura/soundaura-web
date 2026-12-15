@@ -117,12 +117,19 @@ function sa_public_user(array $u): array {
 }
 function sa_state_validate(array $state): array {
     // Allowlisted, size-bounded snapshot of user-owned preferences. Never accept client-supplied user_id/role.
-    $fields=['clips','favorites','lists','history','counts','volume','resume','last','eq','eqPreset','eqCustom','layout','accent','fontScale','density','tableHeight','leftOpen','rightOpen','leftWidth','rightWidth','sections','cards','theme','speed','positions','queue','queueIndex','playOnce','repeat','shuffle','analyticsOptIn'];
+    $fields=['clipNames','clips','favorites','lists','history','counts','volume','resume','last','eq','eqPreset','eqCustom','layout','accent','fontScale','density','tableHeight','leftOpen','rightOpen','leftWidth','rightWidth','sections','cards','theme','speed','positions','queue','queueIndex','playOnce','repeat','shuffle','analyticsOptIn'];
     $out=[];
     foreach ($fields as $field) if (array_key_exists($field,$state)) $out[$field]=$state[$field];
     foreach (['clips','favorites','history','queue'] as $key) if (isset($out[$key])) {
         if (!is_array($out[$key])||!array_is_list($out[$key])) sa_error(422,'Invalid '.$key);
         $out[$key]=array_values(array_slice(array_filter($out[$key],fn($v)=>is_string($v)&&strlen($v)<=80),0,$key==='queue'?1500:($key==='history'?80:1800)));
+    }
+    if(isset($out['clipNames'])){
+        $names=[];
+        foreach((array)$out['clipNames'] as $key=>$value){
+            if(is_string($key)&&strlen($key)<=80&&str_starts_with($key,'ab_')&&is_string($value)&&strlen($value)<=360&&in_array($key,$out['clips']??[],true))$names[$key]=$value;
+        }
+        $out['clipNames']=(object)$names;
     }
     if(isset($out['lists'])) {
         if (!is_array($out['lists'])||count($out['lists'])>120)sa_error(422,'Invalid playlists');

@@ -1,0 +1,43 @@
+body .topbar .brand-area a.brand{display:flex!important;align-items:center;gap:6px!important;width:auto!important}
+body .topbar .brand-area a.brand .brand-lockup,body .topbar .brand-area a.brand .brand-lockup img{display:block!important;width:40px!important;height:40px!important;object-fit:contain;max-width:40px!important;aspect-ratio:1!important}
+.word9{background:linear-gradient(110deg,#55f4dc,#7fcdff 55%,#c591ff);background-clip:text;color:transparent;font:750 24px/1.2 system-ui;letter-spacing:-1.3px}
+@media(max-width:750px),(max-height:600px) and (orientation:landscape) and (pointer:coarse){.word9{display:none}body .topbar .brand-area a.brand .brand-lockup,body .topbar .brand-area a.brand .brand-lockup img{width:34px!important;height:34px!important}}
+[data-rail=auraCards]{display:none!important}
+#auraIntelligence{container-type:inline-size}
+#auraIntelligence #auraCards{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:4px 0;overflow:visible;height:auto;max-height:none;align-items:stretch}
+#auraIntelligence #auraCards .aura-pick{display:flex;align-items:center;margin:0;gap:3px;background:#789bbc0b;border:1px solid #809db62b;border-radius:14px;min-width:0;padding:9px}
+#auraIntelligence #auraCards .aura-pick-main{display:flex;align-items:center;gap:10px;flex:1;text-align:left;min-width:0}
+#auraIntelligence #auraCards img{width:52px;height:52px;flex:none;margin:0;border-radius:9px}
+#auraCards .aura-pick-main span{min-width:0}
+#auraCards .aura-pick-main :is(b,small,em){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#auraIntelligence #auraCards .aura-more{position:static;background:none;color:inherit;border:none;flex:none}
+@container(max-width:850px){#auraIntelligence #auraCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:480px){
+ #auraIntelligence #auraCards{gap:6px}
+ #auraIntelligence #auraCards .aura-pick{display:block;padding:6px}
+ #auraIntelligence #auraCards .aura-pick-main{display:block}
+ #auraIntelligence #auraCards img{width:40px;height:40px;margin-bottom:4px}
+ #auraIntelligence #auraCards .aura-more{position:absolute;top:5px;right:5px}
+ #auraIntelligence #auraCards em{display:none}
+ #auraIntelligence #auraCards b{font-size:13px}
+}
+#immersive{--a9:39,144,170;--b9:114,67,175;--t9:119,229,236;--accent:rgb(var(--t9));isolation:isolate}
+#immersive .imm-back{background:radial-gradient(ellipse at 25% 40%,rgba(var(--a9),.65),transparent 57%),radial-gradient(ellipse at 85% 79%,rgba(var(--b9),.46),transparent 61%),#040914!important;filter:none!important;pointer-events:none;overflow:hidden}
+#immersive .imm-back:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 18%,#05081183 58%),radial-gradient(ellipse at 46% 0%,rgba(var(--b9),.55),transparent 56%)}
+#immersive .imm-content{position:relative;z-index:1;text-shadow:0 2px 10px #05061680}
+#immersive .imm-close{z-index:3}
+#immersive #immCover{box-shadow:0 20px 56px #0007,0 0 58px rgba(var(--a9),.23)}
+#immersive :is(.eyebrow,.eh-tools button,.icon-btn,.eh-time){color:rgb(var(--t9))!important}
+#immersive .eh-tools button{background:rgba(var(--a9),.13);border-color:rgba(var(--t9),.32)}
+#immersive .play-main,#immersive .eh-tools button.active{background:rgb(var(--t9))!important;color:#081020!important;box-shadow:0 4px 28px rgba(var(--t9),.18)}
+#immersive #ehSeek{accent-color:rgb(var(--t9))}
+@media(prefers-reduced-motion:no-preference){#immersive.flow9.open .imm-back:after{animation:breath9 13s ease-in-out infinite alternate}}
+@keyframes breath9{from{opacity:.72;transform:scale(1)}to{opacity:1;transform:scale(1.12) translateX(3%)}}
+.mixLine9{display:flex;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid #758ea433}
+.mixLine9 img{width:38px;height:38px;object-fit:cover;border-radius:8px}
+.mixLine9 span{min-width:0;flex:1;overflow-wrap:anywhere;font-size:14px}
+.mixLine9 small{display:block;opacity:.74}
+.mixLine9 button{background:#81cacf12;color:inherit;border-radius:12px;border:0;min-width:36px;height:40px;font-size:19px;cursor:pointer}
+.mixLine9 button:hover{background:#81cacf44}
+#mixTitle9,#mixSearch9{width:100%;margin-bottom:10px}
+.sa-context-menu{max-height:85dvh;overflow:auto}
