@@ -16,28 +16,28 @@
   <meta property="twitter:title" content="SoundAura — More than a player. A place to listen." />
   <meta property="twitter:description" content="A calm, cinematic place to listen to your music." />
   <meta property="twitter:image" content="assets/brand/site-303.jpg" />
-  <link rel="manifest" href="manifest.webmanifest?v=202" />
+  <link rel="manifest" href="manifest.webmanifest?v=moon10" />
   <link rel="apple-touch-startup-image" href="assets/brand/lake-tall.webp" />
   <meta name="description" content="SoundAura — a place to listen. Your personal music universe." />
   <meta name="soundaura-build" content="v19.1" /><title>SoundAura — More than a player. A place to listen.</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32-202.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16-202.png" />
-  <link rel="shortcut icon" href="assets/brand/favicon-202.ico" />
-  <link rel="apple-touch-icon" href="assets/brand/apple-touch-202.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/moon10-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/moon10-16.png" />
+  <link rel="shortcut icon" href="assets/brand/moon10.ico" />
+  <link rel="apple-touch-icon" href="assets/brand/moon10-180.png" />
   <link rel="stylesheet" href="css/app.css?v=505" />
   
   <link rel="stylesheet" href="css/nazariya.css?v=202" />
 <link rel="stylesheet" href="css/listening.css?v=191">
 <link rel="stylesheet" href="css/mehfil.css?v=808">
 <link rel="stylesheet" href="css/pehar.css?v=505">
-<link rel="stylesheet" href="css/listen9.css?v=901"></head>
+<link rel="stylesheet" href="css/listen9.css?v=901"><link rel="stylesheet" href="css/moon10.css?v=10"></head>
 <body data-theme="dark">
   <div id="launchArt" aria-hidden="true"><picture><source media="(orientation: portrait)" srcset="assets/brand/lake-tall.webp"><img src="assets/brand/lake-wide.webp" alt="" fetchpriority="high"></picture></div>
   <header class="topbar">
     <div class="brand-area">
       <button class="icon-btn desktop-menu" data-action="toggle-sidebar" title="Show / hide library" aria-label="Show or hide library" aria-controls="sidebar"><span data-i="menu"></span></button>
       <button class="icon-btn mobile-menu" data-action="sidebar" aria-label="Toggle sidebar" aria-controls="sidebar"><span data-i="menu"></span></button>
-      <a class="brand" href="index.php" aria-label="SoundAura home"><picture class="brand-lockup"><img src="assets/brand/aura9.webp" width="42" height="42" alt=""></picture><span class="word9">SoundAura</span></a>
+      <a class="brand" href="index.php" aria-label="SoundAura home"><picture class="brand-lockup"><img src="assets/brand/moon10.webp" width="42" height="42" alt=""></picture><span class="word9">SoundAura</span></a>
     </div>
     <div class="top-search"><span data-i="search"></span><input id="search" placeholder="Search songs, artists, genres, moods..." autocomplete="off" aria-label="Search songs" /><kbd>Ctrl K</kbd><button class="clear-search" id="clearSearch" title="Clear search" aria-label="Clear search">×</button><div id="searchSuggestions" role="group" aria-label="Suggested songs" hidden></div></div>
     <nav class="top-nav" aria-label="Main navigation">
@@ -143,7 +143,7 @@
     <div class="player-track">
       <img id="playerCover" src="assets/brand/default-cover.webp?v=505" alt="Currently playing artwork" draggable="false" />
       <div class="player-track-text"><b id="playerTitle">The music is waiting...</b><small id="playerArtist">Choose a song from your library</small></div>
-      <div class="sa-player-track-actions">
+      <div class="sa-player-track-actions"><button type="button" class="lyr10" data-action="lyrics" aria-label="Open lyrics">Lyrics</button>
         <button class="icon-btn" data-action="favorite-current" title="Favorite song" aria-label="Favorite song"><span data-i="heart"></span></button>
         <button class="icon-btn" data-action="immersive" title="Open Ehsaas" aria-label="Open Ehsaas immersive player"><span data-i="maximize"></span></button>
         <button class="icon-btn" data-action="queue-current" title="Add to queue" aria-label="Add to queue"><span data-i="list-plus"></span></button>
@@ -178,15 +178,15 @@
   <div id="drawerBackdrop" class="drawer-backdrop" data-action="close-drawers"></div>
   <div class="modal-shade" id="modalShade" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle">SoundAura</h2><button class="icon-btn" data-action="close-modal" aria-label="Close dialog"><span data-i="x"></span></button></div><div class="modal-body" id="modalBody"></div><div class="modal-footer" id="modalFooter"></div></div></div>
   <div class="immersive" id="immersive" aria-hidden="true"><div class="imm-back"></div><button class="imm-close icon-btn" data-action="immersive" aria-label="Close immersive"><span data-i="x"></span></button><div class="imm-content"><span class="eyebrow">EHSAAS &nbsp; / &nbsp; NOW PLAYING</span><img id="immCover" src="assets/brand/default-cover.webp?v=505" alt="Album art"/><h1 id="immTitle">SoundAura</h1><p id="immArtist">A place to listen.</p><canvas id="visualizer" width="680" height="100"></canvas><div class="eh-time"><span id="ehNow">0:00</span><input id="ehSeek" type="range" min="0" max="1000" value="0" aria-label="Seek in Ehsaas"><span id="ehTotal">0:00</span></div><div class="imm-controls"><button class="icon-btn" data-action="seek-back" aria-label="Back 10 seconds">−10</button><button class="icon-btn" data-action="previous" aria-label="Previous"><span data-i="prev"></span></button><button class="play-main" data-action="playpause" aria-label="Play or pause"><span data-i="play"></span></button><button class="icon-btn" data-action="next" aria-label="Next"><span data-i="next"></span></button><button class="icon-btn" data-action="seek-forward" aria-label="Forward 10 seconds">+10</button></div>
-<div class="eh-tools"><button data-action="favorite-current" aria-label="Toggle favourite"><span data-i="heart"></span></button><button data-action="share-current" aria-label="Share track"><span data-i="share"></span></button><button data-action="cycle-mode" id="ehMode" aria-label="Playback mode"><span data-i="repeat"></span></button><button data-action="queue-panel" aria-label="Queue"><span data-i="list"></span></button></div></div></div>
+<div class="eh-tools"><button type="button" class="lyr10" data-action="lyrics" aria-label="Open lyrics">Lyrics</button><button data-action="favorite-current" aria-label="Toggle favourite"><span data-i="heart"></span></button><button data-action="share-current" aria-label="Share track"><span data-i="share"></span></button><button data-action="cycle-mode" id="ehMode" aria-label="Playback mode"><span data-i="repeat"></span></button><button data-action="queue-panel" aria-label="Queue"><span data-i="list"></span></button></div></div></div>
   <div class="toast-container" id="toasts" aria-live="polite"></div>
   <input type="file" id="folderPicker" webkitdirectory directory multiple hidden accept="audio/mpeg,.mp3" />
   <input type="file" id="filesPicker" multiple hidden accept="audio/mpeg,.mp3" />
   <input type="file" id="importPicker" hidden accept=".json,application/json" />
   <audio id="audio" preload="metadata"></audio>
   <script src="data/catalog.js?v=arte6430d47860e"></script><script src="data/media_sources.js"></script>
-  <script src="data/intelligence_catalog-v081.js?v=dbc6d873bb15cd"></script><script src="js/intelligence_engine-v081.js?v=901"></script><script src="js/download.js?v=808"></script><script src="js/app.js?v=901"></script>
+  <script src="data/intelligence_catalog-v081.js?v=dbc6d873bb15cd"></script><script src="js/intelligence_engine-v081.js?v=901"></script><script src="js/download.js?v=808"></script><script src="js/app.js?v=moon10"></script>
 <script src="js/mehfil.js?v=901"></script>
 <script src="js/pehar.js?v=505"></script>
-<script src="js/practice-loop.js?v=808"></script></body>
+<script src="js/practice-loop.js?v=808"></script><script src="js/lyric-files10.js?v=04f27f47f867"></script><script src="js/moon10.js?v=10"></script></body>
 </html>
